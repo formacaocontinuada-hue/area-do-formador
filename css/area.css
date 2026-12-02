@@ -196,3 +196,42 @@
 .af-marcar input[type="checkbox"] { width: 24px; height: 24px; flex: 0 0 auto; accent-color: var(--blue); }
 .af-aviso-turma { color: #8a6212 !important; }
 .af-trocar-turma { display: grid; gap: 8px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
+
+/* ===== Ajuda rápida: o Tangará no cantinho ===== */
+.af-robo { position: fixed; right: 16px; bottom: 16px; z-index: 40; display: flex; align-items: center; gap: 6px; padding: 6px 16px 6px 6px; border: 2px solid var(--gold); border-radius: 999px; background: var(--navy); color: #fff; font: 800 0.95rem var(--font); box-shadow: var(--shadow-md); cursor: pointer; }
+.af-robo img { width: 46px; height: 46px; border-radius: 50%; background: #fff; object-fit: contain; }
+.af-robo:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.af-ajuda { position: fixed; right: 16px; bottom: 16px; z-index: 45; display: flex; flex-direction: column; width: min(380px, calc(100vw - 32px)); height: min(560px, calc(100vh - 32px)); border: 1px solid var(--line); border-radius: 20px; background: var(--surface); box-shadow: 0 18px 50px rgba(2, 29, 73, 0.28); overflow: hidden; }
+.af-ajuda[hidden] { display: none !important; }
+.af-ajuda header { display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: var(--navy); color: #fff; }
+.af-ajuda header img { width: 42px; height: 42px; border-radius: 50%; background: #fff; object-fit: contain; }
+.af-ajuda header div { flex: 1; }
+.af-ajuda header strong { display: block; }
+.af-ajuda header span { font-size: 0.8rem; color: #c9e2f8; }
+.af-ajuda-fechar { width: 40px; height: 40px; border: 0; border-radius: 50%; background: rgba(255,255,255,0.14); color: #fff; font-size: 1.6rem; line-height: 1; cursor: pointer; }
+.af-ajuda-corpo { flex: 1; overflow-y: auto; display: grid; align-content: start; gap: 10px; padding: 12px; background: var(--page-bg); }
+.af-msg { display: flex; gap: 8px; align-items: flex-end; }
+.af-msg > div { max-width: 85%; padding: 10px 12px; border-radius: 16px; font-size: 0.95rem; line-height: 1.45; }
+.af-msg.tangara img { width: 32px; height: 32px; flex: 0 0 auto; object-fit: contain; }
+.af-msg.tangara > div { background: var(--surface); border: 1px solid var(--line); border-bottom-left-radius: 4px; color: var(--text-body); }
+.af-msg.eu { justify-content: flex-end; }
+.af-msg.eu > div { background: var(--blue); color: #fff; border-bottom-right-radius: 4px; }
+.af-msg ol { margin: 4px 0; padding-left: 20px; }
+.af-msg p { margin: 4px 0; }
+.af-msg-ir { display: inline-block; margin-top: 8px; padding: 8px 14px; border-radius: 999px; background: var(--navy); color: #fff !important; font-weight: 800; text-decoration: none; }
+.af-msg-mais { font-weight: 700; color: var(--navy); }
+.af-ajuda-sugestoes { display: flex; flex-wrap: wrap; gap: 6px; }
+.af-ajuda-sugestoes button { padding: 8px 12px; border: 1px solid var(--blue); border-radius: 999px; background: var(--surface); color: var(--blue); font: 700 0.86rem var(--font); text-align: left; cursor: pointer; }
+.af-ajuda-form { display: flex; gap: 6px; padding: 10px; border-top: 1px solid var(--line); }
+.af-ajuda-form input { flex: 1; min-width: 0; min-height: 44px; padding: 0 12px; border: 1px solid var(--line-strong); border-radius: 999px; font: 1rem var(--font); }
+.af-ajuda-form button { min-height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: var(--navy); color: #fff; font: 800 0.95rem var(--font); cursor: pointer; }
+.af-ajuda-todas { margin: 0; padding: 0 12px 10px; font-size: 0.84rem; color: var(--muted); }
+.af-ajuda-todas button { padding: 0; border: 0; background: none; color: var(--blue); font: 700 0.84rem var(--font); text-decoration: underline; cursor: pointer; }
+.af-ajuda-todas a { color: var(--blue); font-weight: 700; }
+@media (max-width: 719px) {
+  .af-ajuda { right: 0; bottom: 0; width: 100vw; height: 88vh; border-radius: 20px 20px 0 0; }
+  .af-robo span { display: none; }
+  .af-robo { padding: 4px; }
+}
+.af-aviso { bottom: 90px; }
+.content { padding-bottom: 72px; }
