@@ -4,7 +4,7 @@
   const { D, esc, iniciais, guia, cartao, painel, linha, lista, pill, botao, link, acoes, campo } = AF;
   const minhas = () => D.turmas.filter((t) => t.formador === AF.formador.id);
   const encontrosDa = (tid) => D.encontros.filter((e) => e.turma === tid).sort((a, b) => a.data.localeCompare(b.data));
-  const pessoasDa = (tid) => D.pessoas.filter((p) => p.turmaId === tid);
+  const pessoasDa = (tid) => D.pessoas.filter((p) => AF.estaNa(p, tid));
   const situacaoRel = (e) => e.relatorio && e.relatorio.feito ? pill('pill-ok', 'Relatório feito')
     : (e.data < AF.hoje() ? pill('pill-waiting', 'Falta o relatório') : pill('pill-muted', 'Marcado'));
   const linhaEncontro = (e) => linha('#/encontro/' + e.id, '', e.titulo, esc(AF.dataBR(e.data, true)) + ' · ' + esc(e.inicio) + ' às ' + esc(e.fim) + ' · ' + esc(e.modo), situacaoRel(e));
@@ -66,14 +66,14 @@
         conteudo = campo('Nome da turma', '<input type="text" id="tNome" maxlength="60" value="' + esc(N.nome) + '" placeholder="Ex.: Berçário — manhã">') + acoes(botao('turmaSeguir', 'Continuar')); break;
       case 2: fig = 'area-formador-02'; pergunta = '<b>Quem vai ser a formadora</b> desta turma? Já deixei você marcada.';
         conteudo = '<div class="af-opcoes">' + D.formadores.map((f) => opcao('formador', f.id, f.nome + (f.id === AF.formador.id ? ' (você)' : ''), f.funcao)).join('') + '</div>'; break;
-      case 3: fig = 'area-formador-04'; pergunta = (editar ? 'Marque <b>quem fica</b> na turma ' + esc(editar.nome) + '. Desmarque para tirar.' : '<b>Quem participa</b> da turma? Procure pelo nome e vá marcando.') + '<br><small>As pessoas vêm do seu grupo formativo.</small>';
+      case 3: fig = 'area-formador-04'; pergunta = (editar ? 'Marque <b>quem fica</b> na turma ' + esc(editar.nome) + '. Desmarque para tirar.' : '<b>Quem participa</b> da turma? Procure pelo nome e vá marcando.') + '<br><small>As pessoas vêm do seu grupo formativo. Uma pessoa pode ficar em mais de uma turma: você decide.</small>';
         conteudo = '<section class="panel"><label class="af-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg>' +
           '<span class="sr-only">Procurar pelo nome ou pela escola</span><input type="search" data-filtra="listaTurma" placeholder="Procurar pelo nome ou pela escola" autocomplete="off"></label>' +
           '<div id="listaTurma" class="af-lista af-marcar">' + D.pessoas.map((p) => {
-            const outra = p.turmaId && (!editar || p.turmaId !== editar.id) ? AF.turma(p.turmaId) : null;
+            const outras = AF.turmasDe(p).filter((x) => !editar || x.id !== editar.id);
             return '<label class="af-linha" data-busca="' + esc((p.nome + ' ' + p.escola).toLowerCase()) + '"><input type="checkbox" data-pessoa="' + p.id + '"' + (N.pessoas.includes(p.id) ? ' checked' : '') + '>' +
               '<span class="af-ini">' + esc(iniciais(p.nome)) + '</span><span><span class="af-nome">' + esc(p.nome) + '</span><span class="af-sub">' + esc(p.cargo) + ' · ' + esc(p.escola) + '</span>' +
-              (outra ? '<span class="af-sub af-aviso-turma">Hoje está em ' + esc(outra.nome) + '. Se marcar, muda para esta turma.</span>' : '') + '</span></label>';
+              (outras.length ? '<span class="af-sub af-aviso-turma">Já está em ' + esc(outras.map((x) => x.nome).join(', ')) + '. Se marcar, fica também nesta.</span>' : '') + '</span></label>';
           }).join('') + '</div></section>' +
           acoes(botao('turmaSeguir', editar ? 'Continuar' : 'Continuar')); break;
       default: {
@@ -116,8 +116,8 @@
     let t = N.chave !== 'nova' ? AF.turma(N.chave) : null;
     if (!t) { t = { id: AF.novoId('t'), nome: N.nome, programa: N.programa, formador: N.formador }; D.turmas.push(t); }
     D.pessoas.forEach((p) => {
-      if (N.pessoas.includes(p.id)) { p.turmaId = t.id; p.turma = t.nome; }
-      else if (p.turmaId === t.id) { p.turmaId = null; p.turma = 'Sem turma'; }
+      p.turmas = (p.turmas || []).filter((x) => x !== t.id);
+      if (N.pessoas.includes(p.id)) p.turmas.push(t.id);
     });
     AF.registrar((N.chave === 'nova' ? 'criou a turma ' : 'mudou as pessoas da turma ') + t.nome + ' (' + N.pessoas.length + ' pessoas)');
     AF.estado.novaTurma = null;

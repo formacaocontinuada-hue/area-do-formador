@@ -86,6 +86,9 @@ window.AF = (function () {
   const encontro = (id) => D.encontros.find((e) => e.id === id);
   const evento = (id) => D.eventos.find((e) => e.id === id);
   const formadorPorId = (id) => D.formadores.find((f) => f.id === id);
+  // Uma pessoa pode estar em mais de uma turma: quem decide é a formadora.
+  const estaNa = (p, tid) => (p.turmas || []).includes(tid);
+  const turmasDe = (p) => (p.turmas || []).map(turma).filter(Boolean);
 
   function registrar(oque) {
     D.registro.unshift({ quando: 'agora', quem: AF.formador ? AF.formador.nome : '', oque });
@@ -93,7 +96,7 @@ window.AF = (function () {
 
   return {
     PORTAL, D, esc, iniciais, mascote, dataBR, hoje, agora, novoId, guia, cartao, painel, linha, lista, pill, botao, link, acoes, campo, barra,
-    aviso, copiar, ler, gravar, pessoa, turma, encontro, evento, formadorPorId, registrar,
+    aviso, copiar, ler, gravar, pessoa, turma, encontro, evento, formadorPorId, registrar, estaNa, turmasDe,
     TELAS: {}, ACOES: {}, MUDANCAS: {}, estado: {}, formador: null, desenhar: () => {}
   };
 })();

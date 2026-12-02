@@ -33,7 +33,7 @@
         painel('Dados institucionais', 'Seus dados', '<dl class="data-list">' +
           [['Nome', f.nome], ['Cargo', P.cargo], ['Lotação', P.lotacao], ['Grupo formativo', D.ilha], ['E-mail institucional', f.email]]
             .map((r) => '<div><dt>' + r[0] + '</dt><dd>' + esc(r[1]) + '</dd></div>').join('') + '</dl>' +
-          '<p class="af-quando">Algum dado errado? Fale com a coordenação da Formação Continuada.</p>') +
+          '<p class="af-quando">Algum dado errado? Fale com o <a href="https://formacaocontinuada-hue.github.io/central-certificados-semec/entrar-em-contato.html?de=formador">Contato Administrativo do Portal SEMEC</a>.</p>') +
         painel('Conta', 'Quem está usando', '<p>Você entrou como <b>' + esc(f.nome) + '</b>.</p>' + acoes(botao('trocar', 'Não sou eu: trocar', 'button-ghost')))
     };
   };

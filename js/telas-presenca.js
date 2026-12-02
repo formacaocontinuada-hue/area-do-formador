@@ -13,7 +13,7 @@
   // Um "alvo" é um encontro ou um evento
   function alvo(id) {
     const e = AF.encontro(id);
-    if (e) return { id, tipo: 'Encontro', titulo: e.titulo, sub: AF.dataBR(e.data, true) + ' · ' + e.inicio + ' às ' + e.fim + ' · ' + e.local, presentes: e.presentes, pessoas: D.pessoas.filter((p) => p.turmaId === e.turma), voltar: '#/encontro/' + id };
+    if (e) return { id, tipo: 'Encontro', titulo: e.titulo, sub: AF.dataBR(e.data, true) + ' · ' + e.inicio + ' às ' + e.fim + ' · ' + e.local, presentes: e.presentes, pessoas: D.pessoas.filter((p) => AF.estaNa(p, e.turma)), voltar: '#/encontro/' + id };
     const v = AF.evento(id);
     if (v) return { id, tipo: 'Evento', titulo: v.nome, sub: AF.dataBR(v.data, true) + ' · ' + v.local, presentes: v.presentes, pessoas: D.pessoas, voltar: '#/evento/' + id };
     return null;

@@ -74,9 +74,13 @@
       : guia('certificados-emitido', esc(p.nome.split(' ')[0]) + ' ainda não tem certificado em ' + D.ano + '.');
     return {
       titulo: p.nome.split(' ')[0], lugar: 'grupo', caminho: [['Meu grupo', '#/grupo'], [p.nome]],
-      html: '<section class="panel"><div class="af-pessoa-topo"><span class="af-ini grande">' + esc(iniciais(p.nome)) + '</span><div><h2>' + esc(p.nome) + '</h2><p>' + esc(p.cargo) + ' · ' + esc(p.escola) + '<br>Turma: ' + (p.turmaId ? '<a href="#/turma/' + p.turmaId + '">' + esc(p.turma) + '</a>' : 'sem turma') + '</p></div></div>' +
-          '<div class="af-trocar-turma">' + AF.campo('Turma', '<select id="pTurma"><option value="">Sem turma</option>' + D.turmas.map((t) => '<option value="' + t.id + '"' + (t.id === p.turmaId ? ' selected' : '') + '>' + esc(t.nome) + ' · ' + esc(t.programa) + '</option>').join('') + '</select>') +
-          acoes(AF.botao('trocarTurma', 'Trocar de turma', 'button-ghost'), p.turmaId ? AF.botao('tirarTurma', 'Tirar da turma', 'button-ghost') : '') + '</div></section>' +
+      html: '<section class="panel"><div class="af-pessoa-topo"><span class="af-ini grande">' + esc(iniciais(p.nome)) + '</span><div><h2>' + esc(p.nome) + '</h2><p>' + esc(p.cargo) + ' · ' + esc(p.escola) + '</p></div></div>' +
+          '<div class="af-trocar-turma"><p class="af-rotulo">Turmas</p>' +
+          lista(AF.turmasDe(p).map((t) => '<div class="af-linha"><span><a class="af-nome" href="#/turma/' + t.id + '">' + esc(t.nome) + '</a><span class="af-sub">' + esc(t.programa) + '</span></span>' +
+            '<button class="af-link af-tirar" type="button" data-acao="tirarTurma" data-t="' + t.id + '">Tirar desta turma</button></div>'), '<p class="af-quando">Sem turma no momento.</p>') +
+          (D.turmas.some((t) => !AF.estaNa(p, t.id)) ? AF.campo('Pôr em outra turma', '<select id="pTurma"><option value="">Escolha a turma…</option>' + D.turmas.filter((t) => !AF.estaNa(p, t.id)).map((t) => '<option value="' + t.id + '">' + esc(t.nome) + ' · ' + esc(t.programa) + '</option>').join('') + '</select>') +
+          '<label class="check"><input type="checkbox" id="pSair"' + (AF.turmasDe(p).length ? '' : ' disabled') + '><span>Sair das outras turmas (trocar de turma)<small>Sem marcar, a pessoa fica nas duas.</small></span></label>' +
+          acoes(AF.botao('porTurma', 'Pôr na turma', 'button-ghost')) : '') + '</div></section>' +
         (p.pedido ? guia('atencao', 'A escola pediu uma correção. Confira e escolha <b>Corrigir</b> ou <b>Não procede</b>.') + '<div class="af-pedido"><p><b>Pedido da escola</b><br>"' + esc(p.pedido) + '"</p>' +
           acoes(AF.botao('teste', 'Corrigir', 'button-primary', ' data-t="corrigir"'), AF.botao('teste', 'Não procede', 'button-ghost', ' data-t="naoprocede"')) + '</div>' : '') +
         painel('Certificados', 'Certificados de ' + D.ano, certs, p.certificados.length ? String(p.certificados.length) : '') +
@@ -91,18 +95,18 @@
     AF.gravar('af-formador', AF.formador);
     location.hash = '#/inicio'; AF.desenhar();
   };
-  AF.ACOES.trocarTurma = () => {
-    const p = AF.pessoa(location.hash.split('/')[2]); const novo = document.getElementById('pTurma').value;
-    if (novo === (p.turmaId || '')) { AF.aviso('Escolha outra turma na lista.'); return; }
-    const t = novo ? AF.turma(novo) : null;
-    p.turmaId = t ? t.id : null; p.turma = t ? t.nome : 'Sem turma';
-    AF.registrar((t ? 'passou ' + p.nome + ' para a turma ' + t.nome : 'tirou ' + p.nome + ' da turma'));
-    AF.aviso(t ? p.nome.split(' ')[0] + ' agora está na turma ' + t.nome + '.' : p.nome.split(' ')[0] + ' ficou sem turma.'); AF.desenhar(true);
+  AF.ACOES.porTurma = () => {
+    const p = AF.pessoa(location.hash.split('/')[2]); const t = AF.turma(document.getElementById('pTurma').value);
+    if (!t) { AF.aviso('Escolha a turma na lista.'); return; }
+    const sair = document.getElementById('pSair').checked;
+    p.turmas = sair ? [t.id] : (p.turmas || []).concat(t.id);
+    AF.registrar((sair ? 'passou ' : 'pôs ') + p.nome + (sair ? ' para a turma ' : ' também na turma ') + t.nome);
+    AF.aviso(p.nome.split(' ')[0] + (sair ? ' agora está só na turma ' : ' agora está também na turma ') + t.nome + '.'); AF.desenhar(true);
   };
-  AF.ACOES.tirarTurma = () => {
-    const p = AF.pessoa(location.hash.split('/')[2]); const antes = p.turma;
-    p.turmaId = null; p.turma = 'Sem turma'; AF.registrar('tirou ' + p.nome + ' da turma ' + antes);
-    AF.aviso(p.nome.split(' ')[0] + ' saiu da turma ' + antes + '. Continua no seu grupo.'); AF.desenhar(true);
+  AF.ACOES.tirarTurma = (el) => {
+    const p = AF.pessoa(location.hash.split('/')[2]); const t = AF.turma(el.dataset.t);
+    p.turmas = (p.turmas || []).filter((x) => x !== t.id); AF.registrar('tirou ' + p.nome + ' da turma ' + t.nome);
+    AF.aviso(p.nome.split(' ')[0] + ' saiu da turma ' + t.nome + '. Continua no seu grupo.'); AF.desenhar(true);
   };
   AF.ACOES.filtroGrupo = (el) => { AF.estado.grupo.filtro = el.dataset.v; AF.desenhar(true); };
   AF.ACOES.teste = (el) => AF.aviso({
