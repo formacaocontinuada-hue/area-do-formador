@@ -79,9 +79,8 @@
       titulo: 'Meus certificados', lugar: 'perfil', caminho,
       html: guia('certificados-emitido', 'Aqui estão os seus certificados. Toque para abrir ou baixar.') +
         painel('Certificados', 'Seus certificados', D.meusCertificados.map((c) =>
-          '<div class="af-cert"><div class="af-cert-topo">' + pill('pill-ok', 'Emitido') + '<span class="af-quando">' + esc(c.data) + '</span></div>' +
-          '<p><b>' + esc(c.evento) + '</b><br>' + esc(c.horas) + ' · ' + esc(c.papel) + '</p>' +
-          acoes(botao('teste', 'Abrir', 'button-ghost', ' data-t="abrir"'), botao('teste', 'Baixar', 'button-primary', ' data-t="baixar"')) + '</div>').join('')) +
+          AF.certLinha({ evento: c.evento, det: c.horas + ' · ' + c.papel + ' · ' + c.data, selo: ['pill-ok', 'Emitido'],
+            botoes: [{ acao: 'teste', txt: 'Abrir', extra: ' data-t="abrir"' }, { acao: 'teste', txt: 'Baixar', extra: ' data-t="baixar"', forte: true }] })).join('')) +
         acoes(botao('sairCert', 'Sair dos meus certificados', 'button-ghost'))
     };
   };

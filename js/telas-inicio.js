@@ -104,9 +104,8 @@
     const p = AF.pessoa(partes[1]);
     if (!p) return { titulo: 'Pessoa', lugar: 'grupo', caminho: [['Meu grupo', '#/grupo'], ['Pessoa']], html: guia('404', 'Não encontrei essa pessoa. Volte para <a href="#/grupo">Meu grupo</a>.') };
     const certs = p.certificados.length ? p.certificados.map((c) =>
-      '<div class="af-cert"><div class="af-cert-topo">' + pill('pill-ok', 'Emitido') + '<span class="af-quando">' + esc(c.data) + '</span></div>' +
-      '<p><b>' + esc(c.evento) + '</b><br>' + esc(c.horas) + '</p>' +
-      acoes(AF.botao('teste', 'Abrir', 'button-ghost', ' data-t="abrir"'), AF.botao('teste', 'Baixar', 'button-ghost', ' data-t="baixar"'), AF.botao('teste', 'Corrigir', 'button-primary', ' data-t="corrigir"')) + '</div>').join('')
+      AF.certLinha({ evento: c.evento, det: c.horas + ' · ' + c.data, selo: ['pill-ok', 'Emitido'],
+        botoes: [{ acao: 'teste', txt: 'Abrir', extra: ' data-t="abrir"' }, { acao: 'teste', txt: 'Baixar', extra: ' data-t="baixar"' }, { acao: 'teste', txt: 'Corrigir', extra: ' data-t="corrigir"', forte: true }] })).join('')
       : guia('certificados-emitido', esc(p.nome.split(' ')[0]) + ' ainda não tem certificado em ' + D.ano + '.');
     return {
       titulo: p.nome.split(' ')[0], lugar: 'grupo', caminho: [['Meu grupo', '#/grupo'], [p.nome]],
