@@ -14,7 +14,7 @@ window.AF = (function () {
     'bom-dia', 'boa-tarde', 'boa-noite', 'qr-code', 'presenca', 'presenca-confirmada', 'presenca-duplicada', 'documentos',
     'sem-resultados', 'sem-conexao', 'sincronizando', 'cursos', 'perfil', 'editar-perfil', 'trocar-foto', 'historico',
     'certificados-emitido', 'atencao', 'camera', 'inscricao', 'relatorios', 'comunicado', 'concluido', 'pensando', 'prazo',
-    'seguranca', 'parabens', 'presente'];
+    'seguranca', 'parabens'];
 
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const iniciais = (n) => String(n).split(/\s+/).filter((w) => w.length > 2).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
@@ -27,7 +27,8 @@ window.AF = (function () {
   };
   const NOVAS_ARQ = Object.values(NOVAS).concat(['gerador-certificados-02', 'gerador-certificados-03', 'gerador-certificados-04', 'gerador-certificados-05',
     'central-certificados-03', 'central-certificados-04', 'central-certificados-05', 'central-certificados-06', 'calendario-escolar-02', 'calendario-escolar-05',
-    'calendario-escolar-06', 'calendario-escolar-07', 'quadro-servidores-03', 'quadro-servidores-04', 'quadro-servidores-06', 'em-dados-02', 'em-dados-03']);
+    'calendario-escolar-06', 'calendario-escolar-07', 'quadro-servidores-03', 'quadro-servidores-04', 'quadro-servidores-06', 'em-dados-02', 'em-dados-03']
+    .concat(Array.from({ length: 10 }, (_, i) => 'feliz-aniversario-' + String(i + 1).padStart(2, '0'))));
   const mascote = (fig) => { const f = NOVAS[fig] || fig; return (PROPRIAS.includes(f) || NOVAS_ARQ.includes(f) ? 'assets/mascote/' : PORTAL + 'assets/mascote/') + 'tangara-' + f + '.webp'; };
   const DIAS = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
   function dataBR(iso, comDia) {
@@ -121,6 +122,8 @@ window.AF = (function () {
   const turmasDe = (p) => (p.turmas || []).map(turma).filter(Boolean);
 
   // Feliz aniversário: o perfil guarda só dia e mês (MM-DD)
+  // 10 artes de Feliz aniversário: cada pessoa ganha uma, e a arte muda de um ano para o outro
+  const figAniversario = (fid) => { const k = String(fid) + new Date().getFullYear(); let h = 0; for (const c of k) h = (h * 31 + c.charCodeAt(0)) % 9973; return 'feliz-aniversario-' + String(h % 10 + 1).padStart(2, '0'); };
   const ehAniversario = (fid) => { const p = D.perfil && D.perfil[fid]; return !!(p && p.aniversario && p.aniversario === hoje().slice(5)); };
 
   function registrar(oque) {
@@ -129,7 +132,7 @@ window.AF = (function () {
 
   return {
     PORTAL, D, esc, iniciais, mascote, dataBR, hoje, agora, novoId, guia, cartao, painel, linha, lista, pill, botao, link, acoes, campo, barra,
-    certLinha, pessoaCert, aviso, copiar, ler, gravar, pessoa, turma, encontro, evento, formadorPorId, registrar, estaNa, turmasDe, ehAniversario,
+    certLinha, pessoaCert, aviso, copiar, ler, gravar, pessoa, turma, encontro, evento, formadorPorId, registrar, estaNa, turmasDe, ehAniversario, figAniversario,
     TELAS: {}, ACOES: {}, MUDANCAS: {}, estado: {}, formador: null, desenhar: () => {}
   };
 })();
