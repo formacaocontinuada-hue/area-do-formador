@@ -47,7 +47,7 @@
     const barra = '<p class="af-passos">Passo ' + (G.passo + 1) + ' de ' + PASSOS.length + ': ' + PASSOS[G.passo] + ' ' + AF.barra(G.passo + 1, PASSOS.length) + '</p>';
     let corpo = '';
     if (G.passo === 0) {
-      corpo = guia('relatorios', '<b>Passo 1.</b> Confira o que vai sair escrito no certificado. Se algo estiver errado, corrija aqui.') +
+      corpo = guia('gerador-certificados-02', '<b>Passo 1.</b> Confira o que vai sair escrito no certificado. Se algo estiver errado, corrija aqui.') +
         '<section class="panel af-form">' +
           campo('Nome no certificado', '<input type="text" id="gNome" value="' + esc(G.nome) + '">') +
           '<div class="af-dois">' + campo('Carga horária total (horas)', '<input type="number" id="gCarga" min="1" value="' + esc(G.carga) + '">', 'Cada pessoa recebe as horas que fez, até este total.') +
@@ -57,7 +57,7 @@
           acoes(botao('gerarPasso', 'Está certo, próximo passo', 'button-primary', ' data-ir="1"'), link('#/gerar', 'Deixar para depois', 'button-ghost')) + '</section>';
     } else if (G.passo === 1) {
       const comAviso = g.pessoas.filter((x) => x.aviso).length;
-      corpo = guia('pensando', '<b>Passo 2.</b> Confira as pessoas. Quem está marcado recebe o certificado.' + (comAviso ? ' <b>' + comAviso + '</b> ' + (comAviso > 1 ? 'pessoas têm' : 'pessoa tem') + ' aviso: olhe com atenção.' : '')) +
+      corpo = guia('quadro-servidores-04', '<b>Passo 2.</b> Confira as pessoas. Quem está marcado recebe o certificado.' + (comAviso ? ' <b>' + comAviso + '</b> ' + (comAviso > 1 ? 'pessoas têm' : 'pessoa tem') + ' aviso: olhe com atenção.' : '')) +
         '<section class="panel af-marcar">' + lista(g.pessoas.map((x) => {
           const p = AF.pessoa(x.p); const dentro = !G.fora.includes(x.p);
           return '<label class="af-linha' + (x.aviso ? ' af-com-aviso' : '') + '"><input type="checkbox" data-muda="gerarPessoa" data-id="' + x.p + '"' + (dentro ? ' checked' : '') + '>' +
@@ -68,7 +68,7 @@
         acoes(botao('gerarPasso', 'Lista conferida, próximo passo', 'button-primary', ' data-ir="2"'), botao('gerarPasso', 'Voltar', 'button-ghost', ' data-ir="0"')) + '</section>';
     } else {
       const n = g.pessoas.length - G.fora.length;
-      corpo = guia('certificados-emitido', '<b>Passo 3.</b> Tudo revisado. Agora é só gerar e encaminhar aos servidores.') +
+      corpo = guia('gerador-certificados-04', '<b>Passo 3.</b> Tudo revisado. Agora é só gerar e encaminhar aos servidores.') +
         '<section class="panel"><dl class="data-list">' +
           [['Certificado', G.nome], ['Carga horária', G.carga + ' horas'], ['Período', G.periodo], ['Pessoas', n + ' vão receber']].map((r) => '<div><dt>' + r[0] + '</dt><dd>' + esc(r[1]) + '</dd></div>').join('') + '</dl>' +
           '<p class="af-rotulo">Como vai chegar aos servidores</p><ul class="af-construcao">' +
