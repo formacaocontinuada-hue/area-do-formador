@@ -1,0 +1,112 @@
+/* Entrada, Início, Meu grupo e página da pessoa */
+(function (AF) {
+  'use strict';
+  const { D, esc, iniciais, mascote, guia, cartao, painel, linha, lista, pill, acoes, link, PORTAL } = AF;
+  AF.estado.grupo = { filtro: 'todos', termo: '' };
+
+  AF.TELAS.entrada = () => ({
+    entrada: true, titulo: 'Entrada',
+    html: '<div class="auth-shell"><section class="auth-intro"><span class="auth-brand"><img src="' + PORTAL + 'assets/marca/brasao-tangara.webp" alt="Brasão de Tangará da Serra">' +
+      '<span><strong>Prefeitura Municipal de Tangará da Serra</strong><small>SEMEC — Secretaria Municipal de Educação</small></span></span>' +
+      '<p class="auth-kicker">Portal SEMEC</p><h2>Área do Formador</h2></section>' +
+      '<section class="auth-card" aria-labelledby="entrada-titulo"><img class="auth-mascot" src="' + mascote('boas-vindas') + '" alt="">' +
+      '<p class="auth-kicker">' + esc(D.ilha) + '</p><h1 id="entrada-titulo">Quem está usando?</h1>' +
+      '<p>Toque no seu nome. Este aparelho vai lembrar de você, e você não precisa escolher de novo.</p>' +
+      '<div class="af-nomes">' + D.formadores.map((f) => '<button type="button" data-acao="entrar" data-id="' + esc(f.id) + '"><span class="af-ini">' + esc(iniciais(f.nome)) + '</span>' + esc(f.nome) + '</button>').join('') + '</div>' +
+      '</section></div>'
+  });
+
+  AF.TELAS.inicio = () => {
+    const hora = new Date().getHours();
+    const saud = hora < 12 ? 'Bom dia' : (hora < 18 ? 'Boa tarde' : 'Boa noite');
+    const pedidos = D.pessoas.filter((p) => p.pedido);
+    const semRelatorio = D.encontros.filter((e) => e.data < AF.hoje() && !(e.relatorio && e.relatorio.feito));
+    const proximos = D.encontros.filter((e) => e.data >= AF.hoje()).sort((a, b) => a.data.localeCompare(b.data));
+    return {
+      titulo: 'Início do Formador', lugar: 'inicio', caminho: [],
+      html: guia(hora < 12 ? 'bom-dia' : (hora < 18 ? 'boa-tarde' : 'boa-noite'), '<b>' + saud + ', ' + esc(AF.formador.nome.split(' ')[0]) + '!</b> O que você quer fazer hoje? Toque num dos cartões. O menu ☰ lá em cima também leva a todos os lugares.') +
+        '<div class="tool-grid">' +
+          cartao('#/presenca', 'qr-code', 'Registrar presença', 'Ler o QR do crachá no encontro ou no evento.', true) +
+          cartao('#/encontro/novo', 'area-formador-05', 'Marcar um encontro', 'O Tangará pergunta uma coisa de cada vez.') +
+          cartao('#/grupo', 'area-formador-04', 'Ver meu grupo', 'As pessoas das suas formações, com certificados e presenças.') +
+          cartao('#/eventos', 'gerar-evento', 'Organizar um evento', 'Seminário, semana pedagógica e outros eventos.') +
+          cartao('#/material', 'documentos', 'Pedir material', 'Pedido para a logística, pronto para o 1Doc.') +
+        '</div>' +
+        (pedidos.length || semRelatorio.length ? painel('Precisa de você', 'Para resolver',
+          pedidos.map((p) => '<div class="af-pedido"><p><b>' + esc(p.escola) + '</b> pediu correção para <b>' + esc(p.nome) + '</b>: "' + esc(p.pedido) + '"</p>' +
+            '<span class="af-quando">Pedido de correção · hoje</span>' + acoes(link('#/pessoa/' + p.id, 'Ver e responder')) + '</div>').join('') +
+          semRelatorio.map((e) => '<div class="af-pedido"><p>Falta o <b>relatório do encontro</b> "' + esc(e.titulo) + '" (' + AF.dataBR(e.data) + ').</p>' +
+            acoes(link('#/relatorio/' + e.id, 'Fazer o relatório')) + '</div>').join(''),
+          (pedidos.length + semRelatorio.length) + ' ' + (pedidos.length + semRelatorio.length > 1 ? 'itens' : 'item')) : '') +
+        painel('Agenda', 'Próximos encontros', lista(proximos.map((e) => linha('#/encontro/' + e.id, '', e.titulo,
+          esc(AF.dataBR(e.data, true)) + ' · ' + esc(e.inicio) + ' às ' + esc(e.fim) + ' · ' + esc(e.modo === 'On-line' ? 'On-line' : e.local))),
+          guia('pensando', 'Nenhum encontro marcado. <a href="#/encontro/novo">Marcar um encontro</a>.')))
+    };
+  };
+
+  AF.TELAS.grupo = () => {
+    const { filtro, termo: t } = AF.estado.grupo;
+    const termo = (t || '').trim().toLowerCase();
+    const ok = (p) => (filtro === 'todos' || (filtro === 'pedido' && p.pedido) || (filtro === 'fora' && !p.emFormacao)) &&
+      (!termo || p.nome.toLowerCase().includes(termo) || p.escola.toLowerCase().includes(termo));
+    const achadas = D.pessoas.filter(ok);
+    const chip = (v, txt) => '<button class="af-chip" type="button" data-acao="filtroGrupo" data-v="' + v + '" aria-pressed="' + (filtro === v) + '">' + txt + '</button>';
+    return {
+      titulo: 'Meu grupo', lugar: 'grupo', caminho: [['Meu grupo']],
+      html: guia('area-formador-03', 'Aqui estão as <b>' + D.pessoas.length + ' pessoas</b> do seu grupo formativo em ' + D.ano + '. Toque num nome para ver os certificados e as presenças.') +
+        '<section class="panel"><label class="af-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg>' +
+          '<span class="sr-only">Procurar pelo nome ou pela escola</span><input id="busca" data-busca-grupo type="search" placeholder="Procurar pelo nome ou pela escola" value="' + esc(t || '') + '" autocomplete="off"></label>' +
+        '<div class="af-chips">' + chip('todos', 'Todos') + chip('pedido', 'Com pedido') + chip('fora', 'Sem formação') + '</div></section>' +
+        painel(D.ilha, 'Pessoas do grupo', lista(achadas.map((p) => linha('#/pessoa/' + p.id, iniciais(p.nome), p.nome, esc(p.cargo) + ' · ' + esc(p.escola),
+          p.pedido ? pill('pill-waiting', 'Pedido de correção') : (!p.emFormacao ? pill('pill-muted', 'Sem formação este ano') : ''))),
+          guia('sem-resultados', 'Não achei ninguém assim. Confira a escrita ou toque em <b>Todos</b>.')), achadas.length + ' de ' + D.pessoas.length) +
+        '<p class="af-quando">Para trocar alguém de turma, toque no nome. Para criar uma turma, vá em <a href="#/formacoes">Formações</a>.</p>'
+    };
+  };
+
+  AF.TELAS.pessoa = (partes) => {
+    const p = AF.pessoa(partes[1]);
+    if (!p) return { titulo: 'Pessoa', lugar: 'grupo', caminho: [['Meu grupo', '#/grupo'], ['Pessoa']], html: guia('404', 'Não encontrei essa pessoa. Volte para <a href="#/grupo">Meu grupo</a>.') };
+    const certs = p.certificados.length ? p.certificados.map((c) =>
+      '<div class="af-cert"><div class="af-cert-topo">' + pill('pill-ok', 'Emitido') + '<span class="af-quando">' + esc(c.data) + '</span></div>' +
+      '<p><b>' + esc(c.evento) + '</b><br>' + esc(c.horas) + '</p>' +
+      acoes(AF.botao('teste', 'Abrir', 'button-ghost', ' data-t="abrir"'), AF.botao('teste', 'Baixar', 'button-ghost', ' data-t="baixar"'), AF.botao('teste', 'Corrigir', 'button-primary', ' data-t="corrigir"')) + '</div>').join('')
+      : guia('certificados-emitido', esc(p.nome.split(' ')[0]) + ' ainda não tem certificado em ' + D.ano + '.');
+    return {
+      titulo: p.nome.split(' ')[0], lugar: 'grupo', caminho: [['Meu grupo', '#/grupo'], [p.nome]],
+      html: '<section class="panel"><div class="af-pessoa-topo"><span class="af-ini grande">' + esc(iniciais(p.nome)) + '</span><div><h2>' + esc(p.nome) + '</h2><p>' + esc(p.cargo) + ' · ' + esc(p.escola) + '<br>Turma: ' + (p.turmaId ? '<a href="#/turma/' + p.turmaId + '">' + esc(p.turma) + '</a>' : 'sem turma') + '</p></div></div>' +
+          '<div class="af-trocar-turma">' + AF.campo('Turma', '<select id="pTurma"><option value="">Sem turma</option>' + D.turmas.map((t) => '<option value="' + t.id + '"' + (t.id === p.turmaId ? ' selected' : '') + '>' + esc(t.nome) + ' · ' + esc(t.programa) + '</option>').join('') + '</select>') +
+          acoes(AF.botao('trocarTurma', 'Trocar de turma', 'button-ghost'), p.turmaId ? AF.botao('tirarTurma', 'Tirar da turma', 'button-ghost') : '') + '</div></section>' +
+        (p.pedido ? guia('atencao', 'A escola pediu uma correção. Confira e escolha <b>Corrigir</b> ou <b>Não procede</b>.') + '<div class="af-pedido"><p><b>Pedido da escola</b><br>"' + esc(p.pedido) + '"</p>' +
+          acoes(AF.botao('teste', 'Corrigir', 'button-primary', ' data-t="corrigir"'), AF.botao('teste', 'Não procede', 'button-ghost', ' data-t="naoprocede"')) + '</div>' : '') +
+        painel('Certificados', 'Certificados de ' + D.ano, certs, p.certificados.length ? String(p.certificados.length) : '') +
+        painel('Presenças', 'Encontros em que esteve', p.presencas.length ? lista(p.presencas.map((x) => '<div class="af-linha">' + pill('pill-ok', 'Presente') + '<span>' + esc(x) + '</span></div>'))
+          : guia('presenca', 'Nenhuma presença registrada este ano.'))
+    };
+  };
+
+  /* ações */
+  AF.ACOES.entrar = (el) => {
+    AF.formador = D.formadores.find((x) => x.id === el.dataset.id);
+    AF.gravar('af-formador', AF.formador);
+    location.hash = '#/inicio'; AF.desenhar();
+  };
+  AF.ACOES.trocarTurma = () => {
+    const p = AF.pessoa(location.hash.split('/')[2]); const novo = document.getElementById('pTurma').value;
+    if (novo === (p.turmaId || '')) { AF.aviso('Escolha outra turma na lista.'); return; }
+    const t = novo ? AF.turma(novo) : null;
+    p.turmaId = t ? t.id : null; p.turma = t ? t.nome : 'Sem turma';
+    AF.registrar((t ? 'passou ' + p.nome + ' para a turma ' + t.nome : 'tirou ' + p.nome + ' da turma'));
+    AF.aviso(t ? p.nome.split(' ')[0] + ' agora está na turma ' + t.nome + '.' : p.nome.split(' ')[0] + ' ficou sem turma.'); AF.desenhar(true);
+  };
+  AF.ACOES.tirarTurma = () => {
+    const p = AF.pessoa(location.hash.split('/')[2]); const antes = p.turma;
+    p.turmaId = null; p.turma = 'Sem turma'; AF.registrar('tirou ' + p.nome + ' da turma ' + antes);
+    AF.aviso(p.nome.split(' ')[0] + ' saiu da turma ' + antes + '. Continua no seu grupo.'); AF.desenhar(true);
+  };
+  AF.ACOES.filtroGrupo = (el) => { AF.estado.grupo.filtro = el.dataset.v; AF.desenhar(true); };
+  AF.ACOES.teste = (el) => AF.aviso({
+    abrir: 'No teste o certificado não abre: os dados são de exemplo.', baixar: 'No teste o certificado não baixa: os dados são de exemplo.',
+    corrigir: 'Corrigir chega quando ligarmos o Apps Script.', naoprocede: 'Responder pedidos chega quando ligarmos o Apps Script.'
+  }[el.dataset.t] || 'Chega quando ligarmos o Apps Script.');
+})(window.AF);
