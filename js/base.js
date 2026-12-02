@@ -14,7 +14,7 @@ window.AF = (function () {
     'bom-dia', 'boa-tarde', 'boa-noite', 'qr-code', 'presenca', 'presenca-confirmada', 'presenca-duplicada', 'documentos',
     'sem-resultados', 'sem-conexao', 'sincronizando', 'cursos', 'perfil', 'editar-perfil', 'trocar-foto', 'historico',
     'certificados-emitido', 'atencao', 'camera', 'inscricao', 'relatorios', 'comunicado', 'concluido', 'pensando', 'prazo',
-    'seguranca', 'parabens', 'aniversario'];
+    'seguranca', 'parabens', 'presente'];
 
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const iniciais = (n) => String(n).split(/\s+/).filter((w) => w.length > 2).slice(0, 2).map((w) => w[0]).join('').toUpperCase();

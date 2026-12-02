@@ -17,7 +17,7 @@
     const P = meu(); const f = AF.formador;
     return {
       titulo: 'Meu perfil', lugar: 'perfil', caminho: [['Meu perfil']],
-      html: (AF.ehAniversario(f.id) ? '<div class="af-aniver">' + guia('aniversario', '<b>Hoje é o seu dia! 🎂</b> Feliz aniversário, ' + esc(f.nome.split(' ')[0]) + '!') + '</div>' : '') +
+      html: (AF.ehAniversario(f.id) ? '<div class="af-aniver">' + guia('presente', '<b>Hoje é o seu dia! 🎂</b> Feliz aniversário, ' + esc(f.nome.split(' ')[0]) + '!') + '</div>' : '') +
         '<section class="af-capa capa-' + esc(P.capa) + '">' + foto(P, 'af-foto-perfil') +
           '<div><h2>' + esc(f.nome) + '</h2><p>' + esc(P.cargo) + ' · ' + esc(D.ilha) + '</p>' + (P.sobre ? '<p class="af-sobre">"' + esc(P.sobre) + '"</p>' : '') + '</div></section>' +
         '<div class="tool-grid">' +
