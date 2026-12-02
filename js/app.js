@@ -14,7 +14,9 @@
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const iniciais = (n) => String(n).split(/\s+/).filter((w) => w.length > 2).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
-  const mascote = (fig) => PORTAL + 'assets/mascote/tangara-' + fig + '.webp';
+  // Imagens novas do Tangará ficam nesta área (assets/mascote); as antigas vêm do Portal.
+  const PROPRIAS = ['area-formador-01','area-formador-02','area-formador-03','area-formador-04','area-formador-05','area-formador-06','bom-dia','boa-tarde','boa-noite','qr-code','presenca','documentos','sem-resultados','cursos','perfil','historico','certificados-emitido','atencao'];
+  const mascote = (fig) => (PROPRIAS.includes(fig) ? 'assets/mascote/' : PORTAL + 'assets/mascote/') + 'tangara-' + fig + '.webp';
 
   /* ---------- quem está usando (guardado só neste aparelho) ---------- */
   const CHAVE = 'af-formador';
@@ -68,13 +70,13 @@
       const pedidos = D.pessoas.filter((p) => p.pedido);
       return {
         titulo: 'Início do Formador', caminho: [],
-        html: guia('boas-vindas', '<b>' + saud + ', ' + esc(formador.nome.split(' ')[0]) + '!</b> O que você quer fazer hoje? Toque num dos cartões. O menu ☰ lá em cima também leva a todos os lugares.') +
+        html: guia(hora < 12 ? 'bom-dia' : (hora < 18 ? 'boa-tarde' : 'boa-noite'), '<b>' + saud + ', ' + esc(formador.nome.split(' ')[0]) + '!</b> O que você quer fazer hoje? Toque num dos cartões. O menu ☰ lá em cima também leva a todos os lugares.') +
           '<div class="tool-grid">' +
-            cartao('#/presenca', 'area-formador', 'Registrar presença', 'Ler o QR do crachá no encontro ou no evento.', true) +
-            cartao('#/formacoes', 'calendario', 'Marcar um encontro', 'Escolher a turma, o dia e o lugar.') +
-            cartao('#/grupo', 'quadro-servidores', 'Ver meu grupo', 'As pessoas das suas formações, com certificados e presenças.') +
+            cartao('#/presenca', 'qr-code', 'Registrar presença', 'Ler o QR do crachá no encontro ou no evento.', true) +
+            cartao('#/formacoes', 'area-formador-05', 'Marcar um encontro', 'Escolher a turma, o dia e o lugar.') +
+            cartao('#/grupo', 'area-formador-04', 'Ver meu grupo', 'As pessoas das suas formações, com certificados e presenças.') +
             cartao('#/eventos', 'gerar-evento', 'Organizar um evento', 'Seminário, semana pedagógica e outros eventos.') +
-            cartao('#/material', 'padrao', 'Pedir material', 'Pedido para a logística, pronto para o 1Doc.') +
+            cartao('#/material', 'documentos', 'Pedir material', 'Pedido para a logística, pronto para o 1Doc.') +
           '</div>' +
           (pedidos.length ? painel('Precisa de você', 'Pedidos de correção', pedidos.map((p) =>
             '<div class="af-pedido"><p><b>' + esc(p.escola) + '</b> pediu correção para <b>' + esc(p.nome) + '</b>: "' + esc(p.pedido) + '"</p>' +
@@ -93,7 +95,7 @@
       const chip = (v, t) => '<button class="af-chip" type="button" data-filtro="' + v + '" aria-pressed="' + (filtro === v) + '">' + t + '</button>';
       return {
         titulo: 'Meu grupo', caminho: [['Meu grupo']],
-        html: guia('ajuda', 'Aqui estão as <b>' + D.pessoas.length + ' pessoas</b> do seu grupo formativo em 2026. Toque num nome para ver os certificados e as presenças.') +
+        html: guia('area-formador-03', 'Aqui estão as <b>' + D.pessoas.length + ' pessoas</b> do seu grupo formativo em 2026. Toque num nome para ver os certificados e as presenças.') +
           '<section class="panel"><label class="af-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg>' +
             '<span class="sr-only">Procurar pelo nome ou pela escola</span><input id="busca" type="search" placeholder="Procurar pelo nome ou pela escola" value="' + esc(params.termo || '') + '" autocomplete="off"></label>' +
           '<div class="af-chips">' + chip('todos', 'Todos') + chip('pedido', 'Com pedido') + chip('fora', 'Sem formação') + '</div></section>' +
@@ -102,7 +104,7 @@
             '<span class="af-sub">' + esc(p.cargo) + ' · ' + esc(p.escola) + '</span>' +
             (p.pedido ? '<span class="pill pill-waiting">Pedido de correção</span>' : (!p.emFormacao ? '<span class="pill pill-muted">Sem formação este ano</span>' : '')) +
             '</span><span class="af-seta" aria-hidden="true">›</span></a>').join('') + '</div>'
-            : guia('404', 'Não achei ninguém assim. Confira a escrita ou toque em <b>Todos</b>.'), lista.length + ' de ' + D.pessoas.length) +
+            : guia('sem-resultados', 'Não achei ninguém assim. Confira a escrita ou toque em <b>Todos</b>.'), lista.length + ' de ' + D.pessoas.length) +
           '<p class="af-quando">Pôr e tirar pessoas do grupo e trocar de turma chega na próxima fase.</p>'
       };
     },
@@ -115,29 +117,29 @@
         '<p><b>' + esc(c.evento) + '</b><br>' + esc(c.horas) + '</p>' +
         '<div class="af-acoes-linha"><button class="button button-ghost" type="button" data-teste="abrir">Abrir</button><button class="button button-ghost" type="button" data-teste="baixar">Baixar</button>' +
         '<button class="button button-primary" type="button" data-teste="corrigir">Corrigir</button></div></div>').join('')
-        : guia('aguardando', esc(p.nome.split(' ')[0]) + ' ainda não tem certificado em 2026.');
+        : guia('certificados-emitido', esc(p.nome.split(' ')[0]) + ' ainda não tem certificado em 2026.');
       return {
         titulo: p.nome.split(' ')[0], caminho: [['Meu grupo', '#/grupo'], [p.nome]],
         html: '<section class="panel"><div class="af-pessoa-topo"><span class="af-ini grande">' + esc(iniciais(p.nome)) + '</span><div><h2>' + esc(p.nome) + '</h2><p>' + esc(p.cargo) + ' · ' + esc(p.escola) + '<br>Turma: ' + esc(p.turma) + '</p></div></div></section>' +
-          (p.pedido ? '<div class="af-pedido"><p><b>Pedido da escola</b><br>"' + esc(p.pedido) + '"</p><div class="af-acoes-linha"><button class="button button-primary" type="button" data-teste="corrigir">Corrigir</button><button class="button button-ghost" type="button" data-teste="naoprocede">Não procede</button></div></div>' : '') +
+          (p.pedido ? guia('atencao', 'A escola pediu uma correção. Confira e escolha <b>Corrigir</b> ou <b>Não procede</b>.') + '<div class="af-pedido"><p><b>Pedido da escola</b><br>"' + esc(p.pedido) + '"</p><div class="af-acoes-linha"><button class="button button-primary" type="button" data-teste="corrigir">Corrigir</button><button class="button button-ghost" type="button" data-teste="naoprocede">Não procede</button></div></div>' : '') +
           painel('Certificados', 'Certificados de 2026', certs, p.certificados.length ? String(p.certificados.length) : '') +
           painel('Presenças', 'Encontros em que esteve', p.presencas.length ? '<div class="af-lista">' + p.presencas.map((x) => '<div class="af-linha"><span class="pill pill-ok">Presente</span><span>' + esc(x) + '</span></div>').join('') + '</div>'
-            : guia('aguardando', 'Nenhuma presença registrada este ano.'))
+            : guia('presenca', 'Nenhuma presença registrada este ano.'))
       };
     },
 
     construcao(params) {
       const C = {
-        presenca: ['Registrar presença', 'carregando', ['Escolher o encontro ou o evento', 'Ler o QR do crachá: aparece a foto, o nome e o cargo; você confirma', 'Esqueceu o crachá: registro manual com documento, também com a foto', 'Funciona sem internet e envia sozinho quando a conexão volta']],
-        formacoes: ['Formações', 'calendario', ['Planejamento seguindo as regras do ano', 'Turmas dos programas, com as pessoas do grupo', 'Marcar um encontro: o Tangará pergunta uma coisa de cada vez', 'Relatório do encontro no modelo pronto', 'Atividades a distância, com aviso no e-mail']],
-        eventos: ['Eventos', 'noticias', ['Lista de tarefas em ordem: planejar, pedir material, abrir inscrições, presença, conferir, gerar certificados', 'Inscrições com vagas; o público de fora recebe o QR no e-mail', 'Cerimonial e itens de licitação']],
-        equipe: ['Minha equipe', 'ajuda', ['Os formadores da sua ilha', 'Cada ação leva o nome de quem fez']],
-        material: ['Pedir material', 'padrao', ['Escolher os itens e as quantidades', 'O texto formal sai pronto, com botão Copiar', 'O passo a passo para enviar pelo 1Doc à logística']],
-        perfil: ['Meu perfil', 'padrao', ['Sua foto e seus dados institucionais', 'Seu crachá com o QR', 'Seus certificados e seu histórico formativo']]
+        presenca: ['Registrar presença', 'qr-code', ['Escolher o encontro ou o evento', 'Ler o QR do crachá: aparece a foto, o nome e o cargo; você confirma', 'Esqueceu o crachá: registro manual com documento, também com a foto', 'Funciona sem internet e envia sozinho quando a conexão volta']],
+        formacoes: ['Formações', 'cursos', ['Planejamento seguindo as regras do ano', 'Turmas dos programas, com as pessoas do grupo', 'Marcar um encontro: o Tangará pergunta uma coisa de cada vez', 'Relatório do encontro no modelo pronto', 'Atividades a distância, com aviso no e-mail']],
+        eventos: ['Eventos', 'gerar-evento', ['Lista de tarefas em ordem: planejar, pedir material, abrir inscrições, presença, conferir, gerar certificados', 'Inscrições com vagas; o público de fora recebe o QR no e-mail', 'Cerimonial e itens de licitação']],
+        equipe: ['Minha equipe', 'area-formador-02', ['Os formadores da sua ilha', 'Cada ação leva o nome de quem fez']],
+        material: ['Pedir material', 'documentos', ['Escolher os itens e as quantidades', 'O texto formal sai pronto, com botão Copiar', 'O passo a passo para enviar pelo 1Doc à logística']],
+        perfil: ['Meu perfil', 'perfil', ['Sua foto e seus dados institucionais', 'Seu crachá com o QR', 'Seus certificados e seu histórico formativo']]
       }[params.lugar];
       return {
         titulo: C[0], caminho: [[C[0]]],
-        html: '<section class="panel"><div class="state-panel"><img src="' + mascote('manutencao') + '" alt=""><h2>' + esc(C[0]) + ' está sendo construído</h2><p>Logo você vai poder:</p></div>' +
+        html: '<section class="panel"><div class="state-panel"><img src="' + mascote(C[1]) + '" alt=""><h2>' + esc(C[0]) + ' está sendo construído</h2><p>Logo você vai poder:</p></div>' +
           '<div class="af-construcao"><ul>' + C[2].map((x) => '<li>' + esc(x) + '</li>').join('') + '</ul></div></section>' +
           (params.lugar === 'perfil' ? painel('Conta', 'Quem está usando', '<p>Você entrou como <b>' + esc(formador.nome) + '</b>.</p><div class="af-acoes-linha"><button class="button button-ghost" type="button" data-trocar>Não sou eu: trocar</button></div>') : '') +
           '<div class="af-acoes-linha"><a class="button button-primary" href="#/inicio">Voltar para o Início</a></div>'
