@@ -1,0 +1,96 @@
+/*
+  Área do Formador — só o que é próprio desta área.
+  Todo o resto (topo, menu ☰, painéis, cartões, botões, selos, entrada) vem
+  do css/portal.css do Portal, para manter um só padrão visual.
+*/
+
+[hidden] { display: none !important; }
+
+/* Quem está usando (no topo) ------------------------------------------- */
+.af-quem { grid-template-columns: 40px minmax(0, 1fr); color: inherit; text-decoration: none; border-radius: var(--radius); }
+.af-quem:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+@media (max-width: 719px) { .af-quem div { display: none; } .af-quem { grid-template-columns: 40px; justify-self: end; } .topbar { grid-template-columns: minmax(0, 1fr) auto; align-items: center; } }
+
+/* Caminho (ida e volta) ------------------------------------------------- */
+.af-caminho { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; margin: 0; font-size: 0.88rem; color: var(--muted); }
+.af-caminho a { color: var(--blue); font-weight: 700; text-decoration: none; }
+.af-voltar { display: inline-flex; align-items: center; gap: 6px; margin-right: 8px; font-weight: 800; }
+
+/* O Tangará guia -------------------------------------------------------- */
+.af-guia { display: flex; gap: 12px; align-items: flex-end; }
+.af-guia img { width: 84px; height: 84px; object-fit: contain; flex: 0 0 auto; }
+.af-balao {
+  flex: 1; padding: 14px 16px; border-radius: 18px 18px 18px 4px;
+  background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-sm);
+  font-size: 1rem; line-height: 1.5; color: var(--text-body);
+}
+.af-balao b { color: var(--navy); }
+
+/* Cartão principal do Início (Registrar presença) ----------------------- */
+.tool-card.af-destaque { background: var(--navy); border-color: var(--navy); }
+.tool-card.af-destaque strong { color: #fff; font-size: 1.15rem; }
+.tool-card.af-destaque small { color: #c9e2f8; }
+@media (min-width: 720px) { .tool-card.af-destaque { grid-column: 1 / -1; } }
+
+/* Avisos dentro dos painéis --------------------------------------------- */
+.af-pedido { display: grid; gap: 10px; padding: 14px; border: 2px solid var(--gold); border-radius: var(--radius); background: #fffbef; }
+.af-pedido p { margin: 0; line-height: 1.45; }
+.af-acoes-linha { display: flex; flex-wrap: wrap; gap: 8px; }
+.af-quando { font-size: 0.84rem; color: var(--muted); }
+
+/* Pessoas --------------------------------------------------------------- */
+.af-busca { position: relative; display: block; }
+.af-busca input {
+  box-sizing: border-box; width: 100%; min-height: 50px; padding: 0 16px 0 46px;
+  border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--surface);
+  font: 1rem var(--font); color: var(--text);
+}
+.af-busca svg { position: absolute; left: 15px; top: 14px; width: 22px; height: 22px; fill: none; stroke: var(--muted); stroke-width: 2; stroke-linecap: round; }
+.af-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.af-chip {
+  min-height: 40px; padding: 0 16px; border: 1px solid var(--line-strong); border-radius: 999px;
+  background: var(--surface); color: var(--navy); font: 700 0.9rem var(--font); cursor: pointer;
+}
+.af-chip[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+.af-lista { display: grid; }
+.af-linha {
+  display: flex; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line);
+  color: inherit; text-decoration: none;
+}
+.af-linha:last-child { border-bottom: 0; }
+.af-linha:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.af-linha .af-nome { display: block; font-weight: 700; color: var(--navy); }
+.af-linha .af-sub { display: block; font-size: 0.86rem; color: var(--muted); }
+.af-linha .pill { margin-top: 4px; }
+.af-linha .af-seta { margin-left: auto; color: var(--muted); font-size: 1.4rem; }
+.af-ini {
+  display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center;
+  width: 40px; height: 40px; border-radius: 50%; background: var(--blue-soft); color: var(--navy); font-weight: 800;
+}
+.user-summary.af-quem .af-ini { display: inline-flex; width: 40px; height: 40px; box-sizing: border-box; background: var(--gold-light); border: 2px solid var(--gold); color: var(--navy); font-size: 0.95rem; font-weight: 800; }
+.af-ini.grande { width: 72px; height: 72px; font-size: 1.4rem; }
+.af-pessoa-topo { display: flex; gap: 14px; align-items: center; }
+.af-pessoa-topo h2 { margin: 0; color: var(--navy); font-size: 1.3rem; }
+.af-pessoa-topo p { margin: 2px 0 0; color: var(--muted); }
+.af-cert { display: grid; gap: 8px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.af-cert:last-child { border-bottom: 0; padding-bottom: 0; }
+.af-cert-topo { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+
+/* Em construção --------------------------------------------------------- */
+.af-construcao ul { margin: 0; padding-left: 20px; line-height: 1.7; color: var(--text-body); }
+
+/* Entrada: escolher o nome ---------------------------------------------- */
+.af-nomes { display: grid; gap: 10px; margin: 6px 0; text-align: left; }
+.af-nomes button {
+  display: flex; gap: 12px; align-items: center; min-height: 58px; padding: 8px 14px;
+  border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--surface);
+  font: 700 1.05rem var(--font); color: var(--navy); cursor: pointer;
+}
+.af-nomes button:hover, .af-nomes button:focus-visible { border-color: var(--blue); box-shadow: var(--shadow-sm); }
+
+/* Aviso rápido ---------------------------------------------------------- */
+.af-aviso {
+  position: fixed; left: 50%; bottom: 24px; z-index: 60; transform: translateX(-50%);
+  max-width: min(92vw, 520px); padding: 12px 18px; border-radius: 14px;
+  background: var(--navy); color: #fff; font-weight: 700; text-align: center; box-shadow: var(--shadow-md);
+}
