@@ -79,8 +79,8 @@
       titulo: 'Meus certificados', lugar: 'perfil', caminho,
       html: guia('certificados-emitido', 'Aqui estão os seus certificados. Toque para abrir ou baixar.') +
         painel('Certificados', 'Seus certificados', D.meusCertificados.map((c) =>
-          AF.certLinha({ evento: c.evento, det: c.horas + ' · ' + c.papel + ' · ' + c.data, selo: ['pill-ok', 'Emitido'],
-            botoes: [{ acao: 'teste', txt: 'Abrir', extra: ' data-t="abrir"' }, { acao: 'teste', txt: 'Baixar', extra: ' data-t="baixar"', forte: true }] })).join('')) +
+          AF.certLinha({ titulo: c.evento, meta: c.papel + ' · ' + c.data + ' · ' + c.horas,
+            botoes: [{ acao: 'teste', txt: 'Ver', extra: ' data-t="abrir"' }, { acao: 'teste', txt: 'Baixar', extra: ' data-t="baixar"' }] })).join('')) +
         acoes(botao('sairCert', 'Sair dos meus certificados', 'button-ghost'))
     };
   };

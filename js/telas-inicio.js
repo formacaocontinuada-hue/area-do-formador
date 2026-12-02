@@ -104,8 +104,8 @@
     const p = AF.pessoa(partes[1]);
     if (!p) return { titulo: 'Pessoa', lugar: 'grupo', caminho: [['Meu grupo', '#/grupo'], ['Pessoa']], html: guia('404', 'Não encontrei essa pessoa. Volte para <a href="#/grupo">Meu grupo</a>.') };
     const certs = p.certificados.length ? p.certificados.map((c) =>
-      AF.certLinha({ evento: c.evento, det: c.horas + ' · ' + c.data, selo: ['pill-ok', 'Emitido'],
-        botoes: [{ acao: 'teste', txt: 'Abrir', extra: ' data-t="abrir"' }, { acao: 'teste', txt: 'Baixar', extra: ' data-t="baixar"' }, { acao: 'teste', txt: 'Corrigir', extra: ' data-t="corrigir"', forte: true }] })).join('')
+      AF.certLinha({ titulo: c.evento, meta: c.data + ' · ' + c.horas,
+        botoes: [{ acao: 'teste', txt: 'Ver', extra: ' data-t="abrir"' }, { acao: 'teste', txt: 'Baixar', extra: ' data-t="baixar"' }, { acao: 'teste', txt: 'Corrigir', extra: ' data-t="corrigir"' }] })).join('')
       : guia('certificados-emitido', esc(p.nome.split(' ')[0]) + ' ainda não tem certificado em ' + D.ano + '.');
     return {
       titulo: p.nome.split(' ')[0], lugar: 'grupo', caminho: [['Meu grupo', '#/grupo'], [p.nome]],
@@ -118,7 +118,7 @@
           acoes(AF.botao('porTurma', 'Pôr na turma', 'button-ghost')) : '') + '</div></section>' +
         (p.pedido ? guia('atencao', 'A escola pediu uma correção. Confira e escolha <b>Corrigir</b> ou <b>Não procede</b>.') + '<div class="af-pedido"><p><b>Pedido da escola</b><br>"' + esc(p.pedido) + '"</p>' +
           acoes(AF.botao('teste', 'Corrigir', 'button-primary', ' data-t="corrigir"'), AF.botao('teste', 'Não procede', 'button-ghost', ' data-t="naoprocede"')) + '</div>' : '') +
-        painel('Certificados', 'Certificados de ' + D.ano, certs, p.certificados.length ? String(p.certificados.length) : '') +
+        painel('Certificados', 'Certificados de ' + D.ano, '<div class="af-cl-lista">' + certs + '</div>', p.certificados.length ? String(p.certificados.length) : '') +
         painel('Presenças', 'Encontros em que esteve', p.presencas.length ? lista(p.presencas.map((x) => '<div class="af-linha">' + pill('pill-ok', 'Presente') + '<span>' + esc(x) + '</span></div>'))
           : guia('presenca', 'Nenhuma presença registrada este ano.'))
     };
