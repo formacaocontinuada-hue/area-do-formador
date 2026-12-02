@@ -17,7 +17,8 @@
     const P = meu(); const f = AF.formador;
     return {
       titulo: 'Meu perfil', lugar: 'perfil', caminho: [['Meu perfil']],
-      html: '<section class="af-capa capa-' + esc(P.capa) + '">' + foto(P, 'af-foto-perfil') +
+      html: (AF.ehAniversario(f.id) ? '<div class="af-aniver">' + guia('aniversario', '<b>Hoje é o seu dia! 🎂</b> Feliz aniversário, ' + esc(f.nome.split(' ')[0]) + '!') + '</div>' : '') +
+        '<section class="af-capa capa-' + esc(P.capa) + '">' + foto(P, 'af-foto-perfil') +
           '<div><h2>' + esc(f.nome) + '</h2><p>' + esc(P.cargo) + ' · ' + esc(D.ilha) + '</p>' + (P.sobre ? '<p class="af-sobre">"' + esc(P.sobre) + '"</p>' : '') + '</div></section>' +
         '<div class="tool-grid">' +
           cartao('#/cracha', 'qr-code', 'Meu crachá', 'Seu QR para registrar presença.', true) +
@@ -32,6 +33,7 @@
           acoes(botao('guardarSobre', 'Guardar a frase', 'button-ghost'))) +
         painel('Dados institucionais', 'Seus dados', '<dl class="data-list">' +
           [['Nome', f.nome], ['Cargo', P.cargo], ['Lotação', P.lotacao], ['Grupo formativo', D.ilha], ['E-mail institucional', f.email]]
+            .concat(P.aniversario ? [['Aniversário', P.aniversario.slice(3) + '/' + P.aniversario.slice(0, 2)]] : [])
             .map((r) => '<div><dt>' + r[0] + '</dt><dd>' + esc(r[1]) + '</dd></div>').join('') + '</dl>' +
           '<p class="af-quando">Algum dado errado? Fale com o <a href="https://formacaocontinuada-hue.github.io/central-certificados-semec/entrar-em-contato.html?de=formador">Contato Administrativo do Portal SEMEC</a>.</p>') +
         painel('Conta', 'Quem está usando', '<p>Você entrou como <b>' + esc(f.nome) + '</b>.</p>' + acoes(botao('trocar', 'Não sou eu: trocar', 'button-ghost')))

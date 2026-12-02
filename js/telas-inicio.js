@@ -60,7 +60,9 @@
     const proximos = D.encontros.filter((e) => e.data >= AF.hoje()).sort((a, b) => a.data.localeCompare(b.data));
     return {
       titulo: 'Início do Formador', lugar: 'inicio', caminho: [],
-      html: guia(hora < 12 ? 'bom-dia' : (hora < 18 ? 'boa-tarde' : 'boa-noite'), '<b>' + saud + ', ' + esc(AF.formador.nome.split(' ')[0]) + '!</b> O que você quer fazer hoje? Toque num dos cartões. O menu ☰ lá em cima também leva a todos os lugares.') +
+      html: (AF.ehAniversario(AF.formador.id)
+          ? '<div class="af-aniver">' + guia('aniversario', '<b>Feliz aniversário, ' + esc(AF.formador.nome.split(' ')[0]) + '! 🎉</b> A Secretaria Municipal de Educação deseja um dia muito especial, com saúde, alegria e muitas conquistas. Obrigado por tudo o que você faz pela formação da nossa Rede!') + '</div>'
+          : guia(hora < 12 ? 'bom-dia' : (hora < 18 ? 'boa-tarde' : 'boa-noite'), '<b>' + saud + ', ' + esc(AF.formador.nome.split(' ')[0]) + '!</b> O que você quer fazer hoje? Toque num dos cartões. O menu ☰ lá em cima também leva a todos os lugares.')) +
         '<div class="tool-grid">' +
           cartao('#/presenca', 'qr-code', 'Registrar presença', 'Ler o QR do crachá no encontro ou no evento.', true) +
           cartao('#/encontro/novo', 'area-formador-05', 'Marcar um encontro', 'O Tangará pergunta uma coisa de cada vez.') +

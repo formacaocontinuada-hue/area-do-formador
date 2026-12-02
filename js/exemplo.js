@@ -126,9 +126,10 @@ window.EXEMPLO = {
 
   // Meu perfil (do formador que está usando)
   perfil: {
-    f1: { cargo: 'Professora formadora', lotacao: 'SEMEC — Formação Continuada', codigo: 'TESTE-AF-0001', sobre: '' },
-    f2: { cargo: 'Professora formadora', lotacao: 'SEMEC — Formação Continuada', codigo: 'TESTE-AF-0002', sobre: '' },
-    f3: { cargo: 'Professora formadora', lotacao: 'SEMEC — Formação Continuada', codigo: 'TESTE-AF-0003', sobre: '' }
+    // aniversario: só dia e mês (MM-DD). No teste, a f1 faz aniversário hoje, para ver o "Feliz aniversário".
+    f1: { cargo: 'Professora formadora', lotacao: 'SEMEC — Formação Continuada', codigo: 'TESTE-AF-0001', sobre: '', aniversario: (function () { const d = new Date(); return String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); })() },
+    f2: { cargo: 'Professora formadora', lotacao: 'SEMEC — Formação Continuada', codigo: 'TESTE-AF-0002', sobre: '', aniversario: '03-15' },
+    f3: { cargo: 'Professora formadora', lotacao: 'SEMEC — Formação Continuada', codigo: 'TESTE-AF-0003', sobre: '', aniversario: '08-22' }
   },
   meusCertificados: [
     { evento: 'VIII Seminário de Educação Infantil', horas: '8 horas', data: '25/11/2026', papel: 'Organização' },

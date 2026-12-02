@@ -14,7 +14,7 @@ window.AF = (function () {
     'bom-dia', 'boa-tarde', 'boa-noite', 'qr-code', 'presenca', 'presenca-confirmada', 'presenca-duplicada', 'documentos',
     'sem-resultados', 'sem-conexao', 'sincronizando', 'cursos', 'perfil', 'editar-perfil', 'trocar-foto', 'historico',
     'certificados-emitido', 'atencao', 'camera', 'inscricao', 'relatorios', 'comunicado', 'concluido', 'pensando', 'prazo',
-    'seguranca', 'parabens'];
+    'seguranca', 'parabens', 'aniversario'];
 
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const iniciais = (n) => String(n).split(/\s+/).filter((w) => w.length > 2).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
@@ -120,13 +120,16 @@ window.AF = (function () {
   const estaNa = (p, tid) => (p.turmas || []).includes(tid);
   const turmasDe = (p) => (p.turmas || []).map(turma).filter(Boolean);
 
+  // Feliz aniversário: o perfil guarda só dia e mês (MM-DD)
+  const ehAniversario = (fid) => { const p = D.perfil && D.perfil[fid]; return !!(p && p.aniversario && p.aniversario === hoje().slice(5)); };
+
   function registrar(oque) {
     D.registro.unshift({ quando: 'agora', quem: AF.formador ? AF.formador.nome : '', oque });
   }
 
   return {
     PORTAL, D, esc, iniciais, mascote, dataBR, hoje, agora, novoId, guia, cartao, painel, linha, lista, pill, botao, link, acoes, campo, barra,
-    certLinha, pessoaCert, aviso, copiar, ler, gravar, pessoa, turma, encontro, evento, formadorPorId, registrar, estaNa, turmasDe,
+    certLinha, pessoaCert, aviso, copiar, ler, gravar, pessoa, turma, encontro, evento, formadorPorId, registrar, estaNa, turmasDe, ehAniversario,
     TELAS: {}, ACOES: {}, MUDANCAS: {}, estado: {}, formador: null, desenhar: () => {}
   };
 })();
