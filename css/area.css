@@ -299,3 +299,34 @@ a.af-nome:hover, a.af-nome:focus-visible { text-decoration: underline; }
   .af-cl-acoes { flex-wrap: nowrap; }
   .af-cl-btn { min-width: 0; padding: 0 6px; font-size: 0.82rem; }
 }
+
+/* Rodapé da entrada: Privacidade e Acessibilidade */
+.af-rodape-entrada { justify-content: center; text-align: center; max-width: 560px; margin: 18px auto 0; padding: 14px 16px 22px; }
+
+/* Calendário e planner (agenda.js) */
+button.tool-card { font: inherit; text-align: inherit; cursor: pointer; width: 100%; }
+.af-ag-item { align-items: flex-start; }
+.af-ag-dia { display: grid; place-items: center; flex: 0 0 52px; width: 52px; min-height: 56px; border-radius: 12px; background: #eaf4ff; color: var(--navy); line-height: 1.05; }
+.af-ag-dia b { font-size: 1.35rem; }
+.af-ag-dia small { font-size: 0.78rem; text-transform: uppercase; font-weight: 700; }
+.af-ag-linha { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-top: 6px; }
+.af-ag-google { color: var(--blue); font-weight: 700; font-size: 0.9rem; text-decoration: none; }
+.af-ag-google:hover, .af-ag-google:focus-visible { text-decoration: underline; }
+.af-ag-item .af-nome a { color: var(--navy); text-decoration: none; }
+.af-ag-nova { margin-bottom: 8px; }
+.af-ag-tarefa { align-items: center; }
+.af-ag-marca input { width: 24px; height: 24px; margin: 0; accent-color: var(--blue); cursor: pointer; }
+.af-ag-tarefa.feita .af-nome { text-decoration: line-through; color: var(--muted); }
+.af-ag-tirar { margin-left: auto; flex: 0 0 auto; width: 36px; height: 36px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--surface); color: var(--muted); font-size: 1.3rem; line-height: 1; cursor: pointer; }
+.af-ag-tirar:hover { color: #a3261b; border-color: #a3261b; }
+.af-atrasada { color: #a3261b; }
+.af-titulo-secao { margin: 16px 0 8px; color: var(--navy); font-weight: 800; font-size: 0.95rem; }
+.af-titulo-secao::first-letter { text-transform: uppercase; }
+.af-filtros summary { cursor: pointer; padding: 6px 0; color: var(--muted); font-size: 0.9rem; }
+.af-filtros[open] summary { margin-bottom: 10px; }
+
+/* Gerar certificados */
+.af-gerar-item { border-color: var(--line-strong); background: var(--surface); margin-top: 10px; }
+.af-gerar-item p { margin: 0; }
+.af-h3 { margin: 0; font-size: 1.1rem; color: var(--navy); }
+.af-com-aviso { background: #fffbef; }

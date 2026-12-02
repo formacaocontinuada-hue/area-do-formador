@@ -8,7 +8,7 @@
     ['inscricoes', 'Inscrições', 'Vagas, lista de espera e público de fora'],
     ['presenca', 'Registrar presença', 'QR do crachá ou QR que chegou no e-mail'],
     ['conferir', 'Conferência', 'Conferir quem veio antes dos certificados'],
-    ['certificados', 'Gerar certificados', 'Segue as regras do ano']
+    ['certificados', 'Certificados', 'Gerados em Gerar certificados, com revisão']
   ];
   const feitas = (v) => TAREFAS.filter((t) => v.feito[t[0]]).length;
 
@@ -46,8 +46,9 @@
       conferir: () => '<p><b>' + v.presentes.length + '</b> presentes de <b>' + v.inscritos + '</b> inscritos.</p><p class="af-quando">Na versão de verdade aparece a lista para conferir nome por nome antes de gerar os certificados.</p>',
       certificados: () => {
         const r = D.regras.certificados.find((c) => c.nome.startsWith('Eventos'));
-        return '<p>Regra de ' + D.ano + ': <b>' + esc(r.soma) + '</b>, carga de ' + v.horas + ' horas. Quem gera: ' + esc(r.quem).toLowerCase() + ', ' + esc(r.quando).toLowerCase() + '.</p>' +
-          acoes(botao('gerarCertEvento', 'Gerar os certificados'));
+        return '<p>Regra de ' + D.ano + ': <b>' + esc(r.soma) + '</b>, carga de ' + v.horas + ' horas.</p>' +
+          '<p>Os certificados são gerados em <b>Gerar certificados</b>, num lugar próprio: lá você revisa as informações e a lista de pessoas e depois encaminha aos servidores.</p>' +
+          acoes(link('#/gerar', 'Ir para Gerar certificados'));
       }
     };
     return {
@@ -108,9 +109,4 @@
   AF.ACOES.tirarItem = (el) => { const v = eventoDaTela(); v.cerimonial = document.getElementById('evCerimonial').value; v.itens.splice(Number(el.dataset.i), 1); AF.desenhar(true); };
   AF.ACOES.guardarPlano = () => { eventoDaTela().cerimonial = document.getElementById('evCerimonial').value; AF.aviso('Planejamento guardado.'); };
   AF.ACOES.copiarInscricao = () => AF.copiar('Inscrição: ' + eventoDaTela().nome, 'Copiado. No teste é só o nome do evento: o link de verdade chega com o Apps Script.');
-  AF.ACOES.gerarCertEvento = () => {
-    const v = eventoDaTela();
-    if (!v.feito.conferir) { AF.aviso('Antes, faça a conferência.'); return; }
-    AF.aviso('No teste os certificados não são gerados. Isso chega quando ligarmos o Apps Script.');
-  };
 })(window.AF);

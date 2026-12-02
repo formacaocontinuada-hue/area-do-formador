@@ -80,6 +80,27 @@ window.EXEMPLO = {
     ]
   },
 
+  // GERAR CERTIFICADOS — o que está pronto (ou quase) para virar certificado.
+  // Tem lugar próprio: revisar as informações, revisar as pessoas e só então gerar e encaminhar.
+  paraGerar: [
+    { id: 'g1', nome: 'VIII Seminário de Educação Infantil', tipo: 'Evento', periodo: '25/11/2026', carga: 8, regra: 'Presença no evento',
+      situacao: 'pronto', verso: ['Palestra de abertura — 2 horas', 'Oficinas por faixa etária — 4 horas', 'Mesa-redonda de encerramento — 2 horas'],
+      pessoas: [{ p: 'p1', horas: 8 }, { p: 'p2', horas: 8 }, { p: 'p5', horas: 8 }, { p: 'p6', horas: 8 }, { p: 'p3', horas: 4, aviso: 'Registrou só a entrada da manhã' }] },
+    { id: 'g2', nome: 'Programa Mais Infância 2026', tipo: 'Formação', periodo: 'agosto a novembro de 2026', carga: 40, regra: 'Encontros da turma',
+      situacao: 'pendente', pendencias: [{ txt: 'Falta o relatório do encontro "Mais Infância — brincadeiras de quintal" (18/11/2026).', href: '#/relatorio/e3' }] },
+    { id: 'g3', nome: 'Etapa I — Formação em Serviço 2026', tipo: 'Formação', periodo: 'março a dezembro de 2026', carga: 60, regra: 'Encontros da turma + atividades a distância',
+      situacao: 'aguardando', motivo: 'Ainda há encontros marcados (10/12 e 12/12). Gere depois do último encontro e dos relatórios.' },
+    { id: 'g4', nome: 'Formação de Formadores 2026', tipo: 'Formação', periodo: 'fevereiro a novembro de 2026', carga: 40, regra: 'Encontros da turma',
+      situacao: 'enviado', enviado: '30/11/2026', quantos: 18 }
+  ],
+
+  // Datas da rede (depois vêm do Google Agenda da SEMEC)
+  calendario: [
+    { data: '2026-12-18', o: 'Último dia letivo', tipo: 'Letivo' },
+    { data: '2026-12-21', o: 'Início do recesso escolar', tipo: 'Recesso' },
+    { data: '2027-02-09', o: 'Início do ano letivo de 2027', tipo: 'Letivo' }
+  ],
+
   eventos: [
     { id: 'ev1', nome: 'IX Seminário de Educação Infantil', tipo: 'Seminário', data: '2027-03-20', local: 'Auditório da SEMEC', horas: 8,
       vagas: 200, inscritos: 146, espera: 0, externo: true, externos: 12,

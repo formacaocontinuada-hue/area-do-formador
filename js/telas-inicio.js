@@ -67,6 +67,8 @@
           cartao('#/grupo', 'area-formador-04', 'Ver meu grupo', 'As pessoas das suas formações, com certificados e presenças.') +
           cartao('#/eventos', 'gerar-evento', 'Organizar um evento', 'Seminário, semana pedagógica e outros eventos.') +
           cartao('#/material', 'documentos', 'Pedir material', 'Pedido para a logística, pronto para o 1Doc.') +
+          cartao('#/gerar', 'certificados-gerados', 'Gerar certificados', 'Revisar e encaminhar os certificados aos servidores.') +
+          cartao('#/calendario', 'calendario', 'Calendário e planner', 'As datas que vêm e as suas tarefas.') +
         '</div>' +
         (pedidos.length || semRelatorio.length ? painel('Precisa de você', 'Para resolver',
           pedidos.map((p) => '<div class="af-pedido"><p><b>' + esc(p.escola) + '</b> pediu correção para <b>' + esc(p.nome) + '</b>: "' + esc(p.pedido) + '"</p>' +

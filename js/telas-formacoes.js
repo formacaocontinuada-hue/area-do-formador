@@ -322,4 +322,15 @@
         })))
     };
   };
+
+  /* Calendário e planner (tela em agenda.js, igual à da Escola): encontros das suas turmas, eventos e datas da rede */
+  AF.agendaChave = () => 'af-' + (AF.acesso ? AF.acesso.ilha : '') + '-' + (AF.formador ? AF.formador.id : '');
+  AF.agendaFontes = () => D.encontros.filter((e) => { const t = AF.turma(e.turma); return t && t.formador === AF.formador.id; })
+      .map((e) => ({ data: e.data, inicio: e.inicio, fim: e.fim, titulo: e.titulo, tipo: 'Encontro', onde: e.local, href: '#/encontro/' + e.id }))
+    .concat(D.eventos.map((v) => ({ data: v.data, titulo: v.nome, tipo: 'Evento', onde: v.local, href: '#/evento/' + v.id })))
+    .concat((D.calendario || []).map((c) => ({ data: c.data, titulo: c.o, tipo: c.tipo })));
+  AF.agendaTarefasIniciais = () => [
+    { texto: 'Mandar o relatório do encontro de dezembro', data: '2026-12-15' },
+    { texto: 'Conferir a presença antes de gerar os certificados', data: '' }
+  ];
 })(window.AF);

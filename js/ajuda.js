@@ -13,6 +13,10 @@
   const PERGUNTAS = [
     { id: 'presenca', p: 'Como registro a presença?', lugares: ['inicio', 'presenca'], chaves: 'presenca registrar qr cracha ler camera frequencia chamada',
       r: '<ol><li>Toque em <b>Registrar presença</b>.</li><li>Escolha o encontro ou o evento.</li><li>Toque em <b>Ler o QR do crachá</b> e aponte a câmera.</li><li>Confira a foto e o nome e toque em <b>Sim, confirmar presença</b>.</li></ol>', ir: '#/presenca' },
+    { id: 'gerar', p: 'Como gero os certificados?', lugares: ['gerar', 'eventos'], chaves: 'gerar certificado certificados emitir gerar encaminhar enviar servidores revisar',
+      r: '<p>Em <b>Gerar certificados</b>. Quando a formação ou o evento estiver pronto, toque em <b>Revisar e gerar</b> e siga 3 passos:</p><ol><li>Revisar as informações (nome, carga, período, verso).</li><li>Revisar as pessoas.</li><li>Gerar e encaminhar aos servidores.</li></ol>', ir: '#/gerar' },
+    { id: 'agenda', p: 'Como uso o calendário e o planner?', lugares: ['calendario', 'inicio'], chaves: 'calendario agenda planner tarefa google datas pdf lembrete',
+      r: '<p>Em <b>Calendário e planner</b> ficam as datas que vêm. Toque em <b>Pôr no Google Agenda</b> para guardar uma data na sua agenda. No planner, escreva a tarefa e marque quando fizer.</p>', ir: '#/calendario' },
     { id: 'cracha', p: 'A pessoa esqueceu o crachá', lugares: ['presenca'], chaves: 'esqueceu cracha sem cracha manual documento rg cnh identidade',
       r: '<ol><li>Na tela do encontro, toque em <b>Esqueceu o crachá?</b></li><li>Peça um <b>documento com foto</b>.</li><li>Procure o nome, escolha o documento e marque que conferiu a foto.</li></ol><p>Sem documento, o registro manual não pode ser feito.</p>', ir: '#/presenca' },
     { id: 'internet', p: 'Estou sem internet. E agora?', lugares: ['presenca'], chaves: 'sem internet offline conexao caiu rede wifi dados',
