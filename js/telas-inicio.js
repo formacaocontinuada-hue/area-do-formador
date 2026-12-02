@@ -4,17 +4,53 @@
   const { D, esc, iniciais, mascote, guia, cartao, painel, linha, lista, pill, acoes, link, PORTAL } = AF;
   AF.estado.grupo = { filtro: 'todos', termo: '' };
 
-  AF.TELAS.entrada = () => ({
-    entrada: true, titulo: 'Entrada',
-    html: '<div class="auth-shell"><section class="auth-intro"><span class="auth-brand"><img src="' + PORTAL + 'assets/marca/brasao-tangara.webp" alt="Brasão de Tangará da Serra">' +
+  /* ENTRADA (igual em todas as áreas):
+     1) escolhe a ilha  2) recebe um código no e-mail da ilha  3) "Quem está usando?"
+     O aparelho fica lembrado por 30 dias. Não depende da conta do Chrome. */
+  const DIAS_LEMBRAR = 30;
+  AF.estado.entrada = { passo: 'ilha', ilha: '' };
+  function casca(fig, kicker, titulo, corpo) {
+    return '<div class="auth-shell"><section class="auth-intro"><span class="auth-brand"><img src="' + PORTAL + 'assets/marca/brasao-tangara.webp" alt="Brasão de Tangará da Serra">' +
       '<span><strong>Prefeitura Municipal de Tangará da Serra</strong><small>SEMEC — Secretaria Municipal de Educação</small></span></span>' +
       '<p class="auth-kicker">Portal SEMEC</p><h2>Área do Formador</h2></section>' +
-      '<section class="auth-card" aria-labelledby="entrada-titulo"><img class="auth-mascot" src="' + mascote('boas-vindas') + '" alt="">' +
-      '<p class="auth-kicker">' + esc(D.ilha) + '</p><h1 id="entrada-titulo">Quem está usando?</h1>' +
-      '<p>Toque no seu nome. Este aparelho vai lembrar de você, e você não precisa escolher de novo.</p>' +
-      '<div class="af-nomes">' + D.formadores.map((f) => '<button type="button" data-acao="entrar" data-id="' + esc(f.id) + '"><span class="af-ini">' + esc(iniciais(f.nome)) + '</span>' + esc(f.nome) + '</button>').join('') + '</div>' +
-      '</section></div>'
-  });
+      '<section class="auth-card" aria-labelledby="entrada-titulo"><img class="auth-mascot" src="' + mascote(fig) + '" alt="">' +
+      '<p class="auth-kicker">' + esc(kicker) + '</p><h1 id="entrada-titulo">' + titulo + '</h1>' + corpo + '</section></div>';
+  }
+  AF.TELAS.entrada = () => {
+    const E = AF.estado.entrada;
+    if (AF.acesso) {
+      return { entrada: true, titulo: 'Quem está usando?', html: casca('boas-vindas', AF.acesso.nome, 'Quem está usando?',
+        '<p>Toque no seu nome. Este aparelho vai lembrar de você.</p>' +
+        '<div class="af-nomes">' + D.formadores.map((f) => '<button type="button" data-acao="entrar" data-id="' + esc(f.id) + '"><span class="af-ini">' + esc(iniciais(f.nome)) + '</span>' + esc(f.nome) + '</button>').join('') + '</div>' +
+        '<p class="af-entrada-rodape"><button class="af-link" type="button" data-acao="sairAparelho">Não é esta ilha? Entrar com outra</button></p>') };
+    }
+    if (E.passo === 'codigo') {
+      const ilha = D.ilhas.find((i) => i.id === E.ilha);
+      return { entrada: true, titulo: 'Código de acesso', html: casca('comunicado', ilha.nome, 'Digite o código',
+        '<p>Mandei um <b>código de 6 números</b> para o e-mail da ilha:<br><b>' + esc(ilha.email) + '</b></p>' +
+        '<label class="field af-codigo-campo"><span>Código</span><input id="eCodigo" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000"></label>' +
+        '<button class="auth-submit" type="button" data-acao="conferirCodigo">Entrar</button>' +
+        '<p class="af-quando">Não chegou? Olhe também a caixa de spam. <button class="af-link" type="button" data-acao="reenviarCodigo">Mandar de novo</button></p>' +
+        '<p class="af-teste">No teste, o código é <b>123456</b>.</p>' +
+        '<p class="af-entrada-rodape"><button class="af-link" type="button" data-acao="voltarIlha">‹ Escolher outra ilha</button></p>') };
+    }
+    return { entrada: true, titulo: 'Entrada', html: casca('login', 'Bem-vinda!', 'Qual é a sua ilha formativa?',
+      '<p>Escolha a sua ilha. Vamos mandar um código para o e-mail institucional dela.</p>' +
+      '<div class="af-nomes">' + D.ilhas.map((i) => '<button type="button" data-acao="escolherIlha" data-id="' + i.id + '"><span><b>' + esc(i.nome) + '</b>' + (i.detalhe ? '<small>' + esc(i.detalhe) + '</small>' : '') + '</span></button>').join('') + '</div>') };
+  };
+  AF.ACOES.escolherIlha = (el) => { AF.estado.entrada = { passo: 'codigo', ilha: el.dataset.id }; AF.desenhar(); setTimeout(() => { const c = document.getElementById('eCodigo'); if (c) c.focus(); }, 50); };
+  AF.ACOES.voltarIlha = () => { AF.estado.entrada = { passo: 'ilha', ilha: '' }; AF.desenhar(); };
+  AF.ACOES.reenviarCodigo = () => AF.aviso('Mandei um código novo. No teste, continua 123456.');
+  AF.ACOES.conferirCodigo = () => {
+    const v = document.getElementById('eCodigo').value.replace(/\D/g, '');
+    if (v.length !== 6) { AF.aviso('O código tem 6 números.'); return; }
+    if (v !== '123456') { AF.aviso('Código errado. Confira no e-mail e tente de novo.'); return; }
+    const ilha = D.ilhas.find((i) => i.id === AF.estado.entrada.ilha);
+    AF.acesso = { ilha: ilha.id, nome: ilha.nome, ate: Date.now() + DIAS_LEMBRAR * 864e5 };
+    AF.gravar('af-acesso', AF.acesso); D.ilha = ilha.nome;
+    AF.estado.entrada = { passo: 'ilha', ilha: '' }; AF.desenhar();
+  };
+  AF.ACOES.sairAparelho = () => { AF.gravar('af-acesso', null); AF.gravar('af-formador', null); AF.acesso = null; AF.formador = null; location.hash = '#/inicio'; AF.desenhar(); };
 
   AF.TELAS.inicio = () => {
     const hora = new Date().getHours();

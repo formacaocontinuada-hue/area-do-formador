@@ -39,6 +39,8 @@
       r: '<p>Em <b>Meu perfil</b>, na parte <b>Personalizar</b>, escolha a foto. Ali também dá para mudar a cor da capa e escrever uma frase.</p>', ir: '#/perfil' },
     { id: 'quem', p: 'Não sou eu que estou usando', lugares: ['inicio', 'perfil'], chaves: 'trocar usuario nao sou eu outra pessoa sair entrar nome errado',
       r: '<p>Abra o menu ☰ e toque em <b>Trocar de formador</b>. Depois é só tocar no seu nome.</p>' },
+    { id: 'codigo', p: 'O código de entrada não chegou', lugares: ['inicio', 'perfil'], chaves: 'codigo entrar entrada login acesso email nao chegou spam senha aparelho',
+      r: '<ol><li>O código vai para o <b>e-mail institucional da ilha</b>, não para o seu e-mail pessoal.</li><li>Olhe também a caixa de <b>spam</b>.</li><li>Toque em <b>Mandar de novo</b>.</li></ol><p>Depois de entrar, o aparelho fica lembrado por 30 dias. Em computador emprestado, use <b>Sair deste aparelho</b> no menu ☰.</p>' },
     { id: 'dados', p: 'Um dado meu está errado', lugares: ['perfil'], chaves: 'dado errado nome errado cargo lotacao email corrigir meus dados',
       r: '<p>Fale com o <a href="' + CONTATO + '">Contato Administrativo do Portal SEMEC</a>. Lá você explica o que está errado.</p>' }
   ];

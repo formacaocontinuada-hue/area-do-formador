@@ -7,14 +7,18 @@
   'use strict';
   const $ = (id) => document.getElementById(id);
   const { esc, iniciais, D } = AF;
-  AF.formador = AF.ler('af-formador');
+  // Acesso do aparelho (código do e-mail, vale 30 dias) e quem está usando
+  AF.acesso = AF.ler('af-acesso');
+  if (AF.acesso && !(AF.acesso.ate > Date.now())) { AF.acesso = null; AF.gravar('af-acesso', null); }
+  if (AF.acesso) D.ilha = AF.acesso.nome;
+  AF.formador = AF.acesso ? AF.ler('af-formador') : null;
   if (AF.formador && !D.formadores.some((f) => f.id === AF.formador.id)) AF.formador = null;
 
   const RODAPE = '<footer class="site-footer"><strong>Portal SEMEC</strong><span>Secretaria Municipal de Educação de Tangará da Serra</span></footer>';
 
   function rota() {
     const partes = (location.hash || '#/inicio').replace(/^#\/?/, '').split('/').filter(Boolean);
-    if (!AF.formador) return { tela: 'entrada', partes: [] };
+    if (!AF.acesso || !AF.formador) return { tela: 'entrada', partes: [] };
     const nome = partes[0] || 'inicio';
     return AF.TELAS[nome] ? { tela: nome, partes } : { tela: 'inicio', partes: ['inicio'] };
   }

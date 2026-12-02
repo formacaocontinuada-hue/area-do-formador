@@ -5,7 +5,19 @@
 */
 window.EXEMPLO = {
   ano: 2026,
-  ilha: 'Grupo Educação Infantil',
+  ilha: 'Grupo Educação Infantil I',
+  // Ilhas formativas: quem entra escolhe a ilha e recebe um código no e-mail institucional dela.
+  // Aqui só o começo do e-mail, escondido. O e-mail completo fica no Apps Script, nunca no GitHub.
+  ilhas: [
+    { id: 'i1', nome: 'Grupo Educação Infantil I', detalhe: 'Berçário, Maternal I e II', email: 'fo•••••@edu.tangaradaserra.mt.gov.br' },
+    { id: 'i2', nome: 'Grupo Educação Infantil II', detalhe: 'Maternal III, Pré I e II', email: 'fo•••••@edu.tangaradaserra.mt.gov.br' },
+    { id: 'i3', nome: 'Grupo Anos Iniciais I', detalhe: '1º e 2º ano', email: 'fo•••••@edu.tangaradaserra.mt.gov.br' },
+    { id: 'i4', nome: 'Grupo Anos Iniciais II', detalhe: '3º ao 5º ano', email: 'fo•••••@edu.tangaradaserra.mt.gov.br' },
+    { id: 'i5', nome: 'Grupo Anos Finais', detalhe: '6º ao 9º ano', email: 'fo•••••@edu.tangaradaserra.mt.gov.br' },
+    { id: 'i6', nome: 'Grupo Educação do Campo', detalhe: '', email: 'fo•••••@edu.tangaradaserra.mt.gov.br' },
+    { id: 'i7', nome: 'Grupo Educação Indígena', detalhe: '', email: 'fo•••••@edu.tangaradaserra.mt.gov.br' },
+    { id: 'i8', nome: 'Grupo Educação Especial', detalhe: '', email: 'ed•••••@edu.tangaradaserra.mt.gov.br' }
+  ],
   formadores: [
     { id: 'f1', nome: 'Ana Souza', funcao: 'Formadora · coordena o grupo', email: 'ana.souza@exemplo.edu' },
     { id: 'f2', nome: 'Beatriz Lima', funcao: 'Formadora', email: 'beatriz.lima@exemplo.edu' },
