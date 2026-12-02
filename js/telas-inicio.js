@@ -150,4 +150,5 @@
     abrir: 'No teste o certificado não abre: os dados são de exemplo.', baixar: 'No teste o certificado não baixa: os dados são de exemplo.',
     corrigir: 'Corrigir chega quando ligarmos o Apps Script.', naoprocede: 'Responder pedidos chega quando ligarmos o Apps Script.'
   }[el.dataset.t] || 'Chega quando ligarmos o Apps Script.');
+  AF.AREA = 'formador'; // Funções adicionais: tela em funcoes.js, igual à da Escola
 })(window.AF);
