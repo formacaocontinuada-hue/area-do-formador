@@ -65,6 +65,7 @@
           : guia(hora < 12 ? 'bom-dia' : (hora < 18 ? 'boa-tarde' : 'boa-noite'), '<b>' + saud + ', ' + esc(AF.formador.nome.split(' ')[0]) + '!</b> O que você quer fazer hoje? Toque num dos cartões. O menu ☰ lá em cima também leva a todos os lugares.')) +
         '<div class="tool-grid">' +
           cartao('#/presenca', 'qr-code', 'Registrar presença', 'Ler o QR do crachá no encontro ou no evento.', true) +
+          cartao('#/correcoes', 'comunicado', 'Correções', AF.correcoesAbertas() ? AF.correcoesAbertas() + (AF.correcoesAbertas() === 1 ? ' pedido aguardando' : ' pedidos aguardando') + ' o seu grupo.' : 'Pedidos das escolas para o seu grupo.', AF.correcoesAbertas() > 0) +
           cartao('#/encontro/novo', 'area-formador-05', 'Marcar um encontro', 'O Tangará pergunta uma coisa de cada vez.') +
           cartao('#/grupo', 'area-formador-04', 'Ver meu grupo', 'As pessoas das suas formações, com certificados e presenças.') +
           cartao('#/eventos', 'gerar-evento', 'Organizar um evento', 'Seminário, semana pedagógica e outros eventos.') +

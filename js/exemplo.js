@@ -94,6 +94,17 @@ window.EXEMPLO = {
       situacao: 'enviado', enviado: '30/11/2026', quantos: 18 }
   ],
 
+  // CORREÇÕES — pedidos das escolas para o grupo (exemplo inventado)
+  correcoes: [
+    { id: 'PED-000101', data: '02/12/2026 09:10', quemPediu: 'Escola: CME Jardim das Flores · Helena Martins', formacao: 'Etapa I — Formação em Rede', evento: '21/10/2026 — Escutar, brincar e descobrir',
+      pessoa: 'Maria Aparecida Souza', tipo: 'HORAS', tipoNome: 'Carga horária errada', valor: '', descricao: 'Falta no certificado: 21/10/2026 — Escutar, brincar e descobrir.', situacao: 'ABERTO', situacaoNome: 'Aguardando avaliação', temAnexo: false },
+    { id: 'PED-000102', lote: 'CONF-20261202', data: '02/12/2026 10:40', quemPediu: 'Escola: CME Primavera · Sílvia Ramos', formacao: 'Etapa III — VIII Seminário de Educação Infantil', evento: '',
+      pessoa: 'Joana Lima', tipo: 'FALTA', tipoNome: 'Participou e não recebeu (pendente)', valor: 'Joana Lima', descricao: 'Conferência de presença (lista anexada).', situacao: 'ABERTO', situacaoNome: 'Aguardando avaliação', temAnexo: true },
+    { id: 'PED-000090', data: '25/11/2026 14:02', quemPediu: 'Escola: CME Sol Nascente · Marcos Teixeira', formacao: 'ProLEEI', evento: '', pessoa: 'Rosa Silva', tipo: 'NOME', tipoNome: 'Nome errado no certificado',
+      valor: 'Rosa Maria Silva', descricao: 'Nome certo: Rosa Maria Silva.', situacao: 'RESOLVIDO', situacaoNome: 'Resolvido', resposta: 'Nome corrigido.', temAnexo: false }
+  ],
+  fichas: {},
+
   // Datas da rede (depois vêm do Google Agenda da SEMEC)
   calendario: [
     { data: '2026-12-18', o: 'Último dia letivo', tipo: 'Letivo' },
@@ -145,3 +156,18 @@ window.EXEMPLO = {
     { data: 'Sex, 12/12', titulo: 'Encontro de dezembro — Maternal I', hora: '7h às 11h', local: 'On-line' }
   ]
 };
+
+// Fichas de exemplo (o que aparece ao abrir cada pedido)
+(function (E) {
+  const cat = [{ rotulo: '10/03/2026 — Encontro de março', turnos: ['MANHA'], doGrupo: false }, { rotulo: '21/10/2026 — Escutar, brincar e descobrir', turnos: ['MANHA', 'TARDE'], doGrupo: true }];
+  E.correcoes.forEach((c) => {
+    E.fichas[c.id] = Object.assign({}, c, {
+      certificado: c.tipo === 'FALTA' ? null : { id: 'TESTE-' + c.id, formacao: c.formacao, ch: '52 h', data: '01/12/2026', temPdf: true },
+      verso: c.formacao.indexOf('Etapa I') === 0 ? ['10/03/2026 — Encontro de março (manhã)'] : (c.formacao === 'ProLEEI' ? ['1º encontro (4 h)', '2º encontro (4 h)'] : []),
+      catalogo: c.formacao.indexOf('Etapa I') === 0 ? cat : [], etapa1: c.formacao.indexOf('Etapa I') === 0, proleei: c.formacao === 'ProLEEI',
+      presencas: c.formacao === 'ProLEEI' ? { itens: Array.from({ length: 25 }, (_, i) => ({ i, rotulo: i < 3 ? 'Semana Pedagógica ' + (i + 1) : (i < 20 ? (i - 2) + 'º encontro' : (i < 23 ? 'Tertúlia ' + (i - 19) : (i === 23 ? 'Plano de Ação' : 'Feira de Literatura'))), horas: i < 20 ? 4 : (i < 23 ? 2 : (i === 23 ? 30 : 10)), marcado: i === 3 || i === 4 })) } : null,
+      permiteCh: c.formacao.indexOf('Etapa III') === 0, candidatos: c.tipo === 'FALTA' ? [{ ref: 'ID:p2', nome: 'Joana Lima', unidade: 'CME Primavera', cargo: 'Professora', cpfConfere: false }] : [],
+      pessoaBase: { ref: 'ID:p1', nome: c.pessoa }, podeDecidir: c.situacao === 'ABERTO', podeCorrigirDeNovo: c.situacao === 'RESOLVIDO', historico: []
+    });
+  });
+})(window.EXEMPLO);

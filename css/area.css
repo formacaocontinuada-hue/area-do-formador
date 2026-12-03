@@ -352,3 +352,11 @@ button.tool-card { font: inherit; text-align: inherit; cursor: pointer; width: 1
 .af-qr-camera p { margin: 0; color: var(--navy); }
 .af-qr-camera video { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 12px; background: #0b1f45; }
 .af-qr-camera .field input { width: 100%; }
+
+/* Correções: aviso em vermelho e listas de marcar */
+.af-aviso-vermelho { margin: 16px 0; padding: 16px 18px; border: 2px solid #c62828; border-radius: 16px; background: #fdecec; color: #5f1111; }
+.af-aviso-vermelho .kicker { color: #c62828; margin: 0; font-weight: 800; letter-spacing: 0.06em; }
+.af-aviso-vermelho p { margin: 6px 0; }
+.af-conf-lista { display: grid; gap: 6px; max-height: 360px; overflow: auto; padding: 4px 2px; margin: 8px 0; }
+.af-conf-lista .check { padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface, #fff); }
+.af-erro-txt { color: #b71c1c !important; font-weight: 700; }

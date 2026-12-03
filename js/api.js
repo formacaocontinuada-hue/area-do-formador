@@ -113,11 +113,12 @@
 
   /* ---------- dados → telas ---------- */
   function aplicar(r) {
-    ['ano', 'ilha', 'formadores', 'pessoas', 'turmas', 'encontros', 'atividades', 'eventos', 'pedidosMaterial', 'paraGerar', 'calendario', 'perfil']
+    ['ano', 'ilha', 'formadores', 'pessoas', 'turmas', 'encontros', 'atividades', 'eventos', 'pedidosMaterial', 'paraGerar', 'calendario', 'perfil', 'correcoesAbertas']
       .forEach((k) => { if (r[k] !== undefined) D[k] = r[k]; });
     D.pessoas.forEach((p) => { p.certificados = p.certificados || []; p.presencas = p.presencas || []; if (p.emFormacao === undefined) p.emFormacao = true; if ((p.turmas || []).length || !p.certificados.length) p._guardada = true; });
     D.registro = (r.registro || []).map((x) => ({ quando: x.quando, quem: x.quem, oque: x.oque }));
     D.meusCertificados = []; D.historico = []; AF.estado.certLiberado = false;
+    D.correcoes = []; D.fichas = {}; D._corCarregadas = false;
     fotografar();
   }
 
@@ -238,6 +239,33 @@
     if (!g || g.situacao !== 'enviado') { if (avisoTeste) AF.aviso(avisoTeste); return; }
     Object.assign(g, revisado, { pessoas: g.pessoas.filter((x) => !fora.includes(x.p)).map((x) => Object.assign({ nome: (AF.pessoa(x.p) || {}).nome || '' }, x)), por: AF.formador.nome });
     AF.aviso('Lista encaminhada: ' + g.quantos + ' pessoas. A SEMEC recebe por e-mail, gera os certificados e eles chegam aos servidores.');
+  };
+
+  /* ---------- correções do grupo ---------- */
+  const TEXTOS = { decidir: 'Gravando a decisão…', reabrir: 'Abrindo de novo…', buscarBase: 'Procurando…', anexo: 'Abrindo a lista…' };
+  AF.corFazer = (acao, dados) => AF.api('formador.' + acao, dados, TEXTOS[acao]).then((r) => {
+    if (acao === 'decidir' && r.lista) { D.correcoes = r.lista; D._corCarregadas = true; delete D.fichas[dados.id]; }
+    if (acao === 'reabrir' && r && r.id) D.fichas[r.id] = r;
+    return r;
+  });
+  function carregarLista() {
+    if (D._corCarregando) return;
+    D._corCarregando = true;
+    AF.api('formador.correcoes').then((r) => { D.correcoes = r.lista; D._corCarregadas = true; }, falhou)
+      .finally(() => { D._corCarregando = false; if (/^#\/(correcoes|inicio|$)/.test(location.hash || '#/')) AF.desenhar(true); });
+  }
+  const telaCorrecoes = AF.TELAS.correcoes;
+  AF.TELAS.correcoes = (partes) => { if (!D._corCarregadas) carregarLista(); return telaCorrecoes(partes); };
+  const telaCorrecao = AF.TELAS.correcao;
+  const abrindo = {};
+  AF.TELAS.correcao = (partes) => {
+    const id = partes[1];
+    if (id && !D.fichas[id] && !abrindo[id]) {
+      abrindo[id] = true;
+      AF.api('formador.ficha', { id }).then((f) => { D.fichas[id] = f; if (location.hash === '#/correcao/' + id) AF.desenhar(true); }, (e) => { falhou(e); location.hash = '#/correcoes'; })
+        .finally(() => { delete abrindo[id]; });
+    }
+    return telaCorrecao(partes);
   };
 
   /* ---------- presença pelo QR da carteira (câmera) ---------- */
