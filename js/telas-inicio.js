@@ -109,7 +109,7 @@
     if (!p) return { titulo: 'Pessoa', lugar: 'grupo', caminho: [['Meu grupo', '#/grupo'], ['Pessoa']], html: guia('404', 'Não encontrei essa pessoa. Volte para <a href="#/grupo">Meu grupo</a>.') };
     const certs = p.certificados.length ? p.certificados.map((c) =>
       AF.certLinha({ titulo: c.evento, meta: c.data + ' · ' + c.horas,
-        botoes: [{ acao: 'teste', txt: 'Ver', extra: ' data-t="abrir"' }, { acao: 'teste', txt: 'Baixar', extra: ' data-t="baixar"' }, { acao: 'teste', txt: 'Corrigir', extra: ' data-t="corrigir"' }] })).join('')
+        botoes: [{ acao: 'teste', txt: 'Ver', extra: ' data-t="abrir" data-id="' + esc(c.id || '') + '"' }, { acao: 'teste', txt: 'Baixar', extra: ' data-t="baixar" data-id="' + esc(c.id || '') + '"' }, { acao: 'teste', txt: 'Corrigir', extra: ' data-t="corrigir"' }] })).join('')
       : guia('certificados-emitido', esc(p.nome.split(' ')[0]) + ' ainda não tem certificado em ' + D.ano + '.');
     return {
       titulo: p.nome.split(' ')[0], lugar: 'grupo', caminho: [['Meu grupo', '#/grupo'], [p.nome]],

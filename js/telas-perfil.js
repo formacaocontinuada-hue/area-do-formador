@@ -47,9 +47,10 @@
       html: guia('qr-code', 'Este é o <b>mesmo QR da carteira funcional</b>. Mostre na hora de registrar presença em qualquer formação.') +
         '<section class="af-cracha"><div class="af-cracha-topo"><img src="' + AF.PORTAL + 'assets/marca/brasao-tangara.webp" alt=""><span>Prefeitura de Tangará da Serra<br><b>SEMEC</b></span></div>' +
           foto(P, 'af-foto-cracha') + '<h2>' + esc(f.nome) + '</h2><p>' + esc(P.cargo) + '</p>' +
-          '<div id="qrCracha" class="af-qr" role="img" aria-label="QR do crachá"></div><p class="af-codigo">' + esc(P.codigo) + '</p></section>' +
-        '<p class="af-quando">No teste o QR é de exemplo. O de verdade vem da carteira funcional.</p>',
-      depois: () => desenharQR(P.codigo)
+          (P.codigo ? '<div id="qrCracha" class="af-qr" role="img" aria-label="QR do crachá"></div><p class="af-codigo">' + esc(P.codigo) + '</p>'
+            : '<p class="af-quando">O QR aparece aqui quando a sua carteira funcional for emitida (pela sua escola ou pela SEMEC, no Quadro de servidores).</p>') + '</section>' +
+        '<p class="af-quando af-teste">No teste o QR é de exemplo. O de verdade vem da carteira funcional.</p>',
+      depois: () => { if (P.codigo) desenharQR(P.codigo); }
     };
   };
   function desenharQR(txt) {
@@ -74,7 +75,7 @@
           '<div class="af-dois">' + campo('Dia do aniversário', '<select id="cDia"><option value="">Dia</option>' + dias.map((d) => '<option>' + d + '</option>').join('') + '</select>') +
           campo('Mês', '<select id="cMes"><option value="">Mês</option>' + meses.map((m, i) => '<option value="' + (i + 1) + '">' + m + '</option>').join('') + '</select>') + '</div>' +
           acoes(botao('liberarCert', 'Ver meus certificados')) +
-          '<p class="af-quando">No teste, qualquer CPF com 11 números funciona.</p></section>'
+          '<p class="af-quando af-teste">No teste, qualquer CPF com 11 números funciona.</p><p class="af-quando">O CPF só é conferido com o cadastro; não fica guardado.</p></section>'
       };
     }
     return {
@@ -82,7 +83,7 @@
       html: guia('certificados-emitido', 'Aqui estão os seus certificados. Toque para abrir ou baixar.') +
         painel('Certificados', 'Seus certificados', D.meusCertificados.map((c) =>
           AF.certLinha({ titulo: c.evento, meta: c.papel + ' · ' + c.data + ' · ' + c.horas,
-            botoes: [{ acao: 'teste', txt: 'Ver', extra: ' data-t="abrir"' }, { acao: 'teste', txt: 'Baixar', extra: ' data-t="baixar"' }] })).join('')) +
+            botoes: [{ acao: 'teste', txt: 'Ver', extra: ' data-t="abrir" data-id="' + esc(c.id || '') + '"' }, { acao: 'teste', txt: 'Baixar', extra: ' data-t="baixar" data-id="' + esc(c.id || '') + '"' }] })).join('')) +
         acoes(botao('sairCert', 'Sair dos meus certificados', 'button-ghost'))
     };
   };

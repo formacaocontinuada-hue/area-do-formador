@@ -20,11 +20,13 @@
     if (partes[1]) return assistente(partes[1]);
     const grupo = (sit) => D.paraGerar.filter((g) => g.situacao === sit);
     const cartaoItem = (g) => '<div class="af-pedido af-gerar-item"><p class="kicker">' + esc(g.tipo) + ' · ' + esc(g.periodo) + '</p><h3 class="af-h3">' + esc(g.nome) + '</h3>' +
-      '<p>' + pill(SIT[g.situacao][0], SIT[g.situacao][1]) + '</p>' +
+      '<p>' + pill(SIT[g.situacao][0], g.situacao === 'enviado' && AF.modoTeste === false ? 'Encaminhado à SEMEC' : SIT[g.situacao][1]) + '</p>' +
       (g.situacao === 'pronto' ? '<p class="af-quando">' + g.pessoas.length + ' pessoas na lista · ' + esc(g.regra) + '</p>' + acoes(link('#/gerar/' + g.id, 'Revisar e gerar')) : '') +
       (g.situacao === 'pendente' ? '<ul class="af-construcao">' + g.pendencias.map((x) => '<li>' + esc(x.txt) + (x.href ? ' <a href="' + x.href + '">Resolver</a>' : '') + '</li>').join('') + '</ul>' : '') +
       (g.situacao === 'aguardando' ? '<p class="af-quando">' + esc(g.motivo) + '</p>' : '') +
-      (g.situacao === 'enviado' ? '<p class="af-quando">' + g.quantos + ' certificados gerados em ' + esc(g.enviado) + ' e encaminhados aos servidores. Correções chegam pelos pedidos das escolas.</p>' : '') + '</div>';
+      (g.situacao === 'enviado' ? '<p class="af-quando">' + (AF.modoTeste === false
+        ? 'Lista de ' + g.quantos + ' pessoas encaminhada à SEMEC em ' + esc(g.enviado) + (g.por ? ' por ' + esc(g.por) : '') + '. A SEMEC gera os certificados e eles chegam aos servidores. Correções chegam pelos pedidos das escolas.'
+        : g.quantos + ' certificados gerados em ' + esc(g.enviado) + ' e encaminhados aos servidores. Correções chegam pelos pedidos das escolas.') + '</p>' : '') + '</div>';
     return {
       titulo: 'Gerar certificados', lugar: 'gerar', caminho: [['Gerar certificados']],
       html: guia('certificados-gerados', 'Aqui os certificados são <b>gerados com calma</b>: primeiro você revisa as informações, depois a lista de pessoas, e só então gera e encaminha aos servidores.') +

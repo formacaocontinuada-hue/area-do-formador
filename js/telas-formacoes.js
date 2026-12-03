@@ -212,7 +212,7 @@
     D.encontros.push({ id, turma: N.turma, titulo: N.titulo, data: N.data, inicio: N.inicio, fim: N.fim, modo: N.modo, local: N.local, presentes: [], relatorio: null });
     AF.registrar('marcou o encontro ' + N.titulo);
     AF.estado.novo = null;
-    AF.aviso('Encontro marcado! No teste o e-mail de aviso não é enviado.');
+    AF.aviso(AF.modoTeste === false ? 'Encontro marcado!' : 'Encontro marcado! No teste o e-mail de aviso não é enviado.');
     location.hash = '#/encontro/' + id;
   };
 
@@ -302,7 +302,7 @@
     if (!v('aTitulo') || !v('aPrazo')) { AF.aviso('Preencha o nome e o prazo.'); return; }
     D.atividades.push({ id: AF.novoId('a'), turma: v('aTurma'), titulo: v('aTitulo'), orientacao: v('aOrientacao'), prazo: v('aPrazo'), horas: Number(v('aHoras')) || 1, entregues: 0 });
     AF.registrar('criou a atividade a distância ' + v('aTitulo'));
-    AF.aviso(document.getElementById('aAvisar').checked ? 'Atividade criada. No teste o e-mail não é enviado.' : 'Atividade criada.');
+    AF.aviso(document.getElementById('aAvisar').checked ? (AF.modoTeste === false ? 'Atividade criada.' : 'Atividade criada. No teste o e-mail não é enviado.') : 'Atividade criada.');
     location.hash = '#/atividades';
   };
 

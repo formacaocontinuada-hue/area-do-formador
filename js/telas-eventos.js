@@ -108,5 +108,5 @@
   };
   AF.ACOES.tirarItem = (el) => { const v = eventoDaTela(); v.cerimonial = document.getElementById('evCerimonial').value; v.itens.splice(Number(el.dataset.i), 1); AF.desenhar(true); };
   AF.ACOES.guardarPlano = () => { eventoDaTela().cerimonial = document.getElementById('evCerimonial').value; AF.aviso('Planejamento guardado.'); };
-  AF.ACOES.copiarInscricao = () => AF.copiar('Inscrição: ' + eventoDaTela().nome, 'Copiado. No teste é só o nome do evento: o link de verdade chega com o Apps Script.');
+  AF.ACOES.copiarInscricao = () => AF.copiar('Inscrição: ' + eventoDaTela().nome, (AF.modoTeste === false ? 'Copiado.' : 'Copiado. No teste é só o nome do evento: o link de verdade chega com o Apps Script.'));
 })(window.AF);
