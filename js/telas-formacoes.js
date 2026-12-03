@@ -60,8 +60,10 @@
     const opcao = (campo, v, titulo, sub) => '<button type="button" class="af-opcao' + (N[campo] === v ? ' escolhida' : '') + '" data-acao="turmaEscolher" data-campo="' + campo + '" data-v="' + esc(v) + '"><b>' + esc(titulo) + '</b>' + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</button>';
     const TOTAL = 5; let fig = 'pensando', pergunta, conteudo;
     switch (N.passo) {
-      case 0: fig = 'area-formador-05'; pergunta = 'A turma é de <b>qual programa</b>?<br><small>A lista vem das regras de ' + D.ano + ', cadastradas pela coordenação.</small>';
-        conteudo = '<div class="af-opcoes">' + D.regras.programas.map((pr) => opcao('programa', pr, pr)).join('') + '</div>'; break;
+      case 0: fig = 'area-formador-05'; pergunta = 'A turma é de <b>qual formação</b>?<br><small>A lista vem das formações do seu grupo em ' + D.ano + '.</small>';
+        conteudo = '<div class="af-opcoes">' + (D.regras.programas || []).map((pr) => opcao('programa', pr, pr)).join('') + '</div>' +
+          campo((D.regras.programas || []).length ? 'Não está na lista? Escreva' : 'Nome da formação ou do programa', '<input type="text" id="tProg" maxlength="80" value="' + esc(D.regras.programas && D.regras.programas.includes(N.programa) ? '' : N.programa) + '" placeholder="Ex.: ProLEEI">') +
+          acoes(botao('turmaProgOutro', 'Continuar', 'button-ghost')); break;
       case 1: fig = 'editar-perfil'; pergunta = 'Qual o <b>nome da turma</b>? Pode ser a etapa e o turno, por exemplo "Berçário — manhã".';
         conteudo = campo('Nome da turma', '<input type="text" id="tNome" maxlength="60" value="' + esc(N.nome) + '" placeholder="Ex.: Berçário — manhã">') + acoes(botao('turmaSeguir', 'Continuar')); break;
       case 2: fig = 'area-formador-02'; pergunta = '<b>Quem vai ser a formadora</b> desta turma? Já deixei você marcada.';
@@ -98,6 +100,12 @@
     const N = AF.estado.novaTurma; const caixas = document.querySelectorAll('#listaTurma [data-pessoa]');
     if (caixas.length) N.pessoas = Array.from(caixas).filter((c) => c.checked).map((c) => c.dataset.pessoa);
   }
+  AF.ACOES.turmaParaEncontro = () => { AF.estado.novaTurma = null; AF.estado.turmaParaEncontro = true; location.hash = '#/turma/nova'; };
+  AF.ACOES.turmaProgOutro = () => {
+    const v = ((document.getElementById('tProg') || {}).value || '').trim();
+    if (!v) { AF.aviso('Escreva o nome da formação ou do programa.'); return; }
+    const N = AF.estado.novaTurma; N.programa = v; N.passo++; AF.desenhar();
+  };
   AF.ACOES.turmaEscolher = (el) => { const N = AF.estado.novaTurma; N[el.dataset.campo] = el.dataset.v; N.passo++; AF.desenhar(); };
   AF.ACOES.turmaVoltar = () => { lerMarcadas(); const N = AF.estado.novaTurma; N.passo = Math.max(0, N.passo - 1); AF.desenhar(); };
   AF.ACOES.turmaSeguir = () => {
@@ -121,6 +129,10 @@
     });
     AF.registrar((N.chave === 'nova' ? 'criou a turma ' : 'mudou as pessoas da turma ') + t.nome + ' (' + N.pessoas.length + ' pessoas)');
     AF.estado.novaTurma = null;
+    if (N.chave === 'nova' && AF.estado.turmaParaEncontro) {
+      AF.estado.turmaParaEncontro = false; AF.estado.novo = null;
+      AF.aviso('Turma criada! Agora vamos marcar o encontro.'); location.hash = '#/encontro/novo/' + t.id; return;
+    }
     AF.aviso(N.chave === 'nova' ? 'Turma criada!' : 'Mudanças guardadas.');
     location.hash = '#/turma/' + t.id;
   };
@@ -164,7 +176,12 @@
 
     switch (N.passo) {
       case 0: fig = 'area-formador-04'; pergunta = 'Para <b>qual turma</b> é o encontro?';
-        conteudo = '<div class="af-opcoes">' + D.turmas.map((x) => opcao('turma', x.id, x.nome, x.programa + (x.formador === AF.formador.id ? ' · sua turma' : ''))).join('') + '</div>'; break;
+        if (!D.turmas.length) {
+          fig = 'area-formador-05'; pergunta = 'O encontro é sempre de uma <b>turma</b>, e o seu grupo ainda não tem nenhuma.<br><small>Crie a turma primeiro (leva um minuto). Depois eu volto aqui com ela já escolhida.</small>';
+          conteudo = acoes(botao('turmaParaEncontro', 'Criar a turma agora'), link('#/formacoes', 'Agora não', 'button-ghost')); break;
+        }
+        conteudo = '<div class="af-opcoes">' + D.turmas.map((x) => opcao('turma', x.id, x.nome, x.programa + (x.formador === AF.formador.id ? ' · sua turma' : ''))).join('') + '</div>' +
+          acoes(botao('turmaParaEncontro', '+ Criar outra turma', 'button-ghost')); break;
       case 1: fig = 'area-formador-05'; pergunta = 'Vai ser <b>presencial</b> ou <b>on-line</b>?';
         conteudo = '<div class="af-opcoes">' + opcao('modo', 'Presencial', 'Presencial', 'Todo mundo no mesmo lugar') + opcao('modo', 'On-line', 'On-line', 'Pelo Google Meet') + '</div>'; break;
       case 2: fig = 'calendario'; pergunta = 'Em <b>que dia</b>?';
@@ -317,9 +334,10 @@
           '<div><dt>Quem gera</dt><dd>' + esc(c.quem) + '</dd></div><div><dt>Quando</dt><dd>' + esc(c.quando) + '</dd></div></dl></div>').join('')) +
         painel('Andamento', 'Suas turmas', lista(D.turmas.map((t) => {
           const es = encontrosDa(t.id); const feitos = es.filter((e) => e.data < AF.hoje()).length; const faltaRel = es.filter((e) => e.data < AF.hoje() && !(e.relatorio && e.relatorio.feito)).length;
-          return linha('#/turma/' + t.id, '', t.nome, es.length + ' de ' + R.encontrosPrevistos + ' encontros previstos · ' + feitos + ' já aconteceram',
-            '<span class="af-sub">' + AF.barra(es.length, R.encontrosPrevistos) + '</span>' + (faltaRel ? pill('pill-waiting', faltaRel + ' relatório' + (faltaRel > 1 ? 's' : '') + ' faltando') : ''));
-        })))
+          const prev = R.encontrosPrevistos;
+          return linha('#/turma/' + t.id, '', t.nome, (prev ? es.length + ' de ' + prev + ' encontros previstos' : es.length + (es.length === 1 ? ' encontro marcado' : ' encontros marcados')) + ' · ' + feitos + ' já aconteceram',
+            (prev ? '<span class="af-sub">' + AF.barra(es.length, prev) + '</span>' : '') + (faltaRel ? pill('pill-waiting', faltaRel + ' relatório' + (faltaRel > 1 ? 's' : '') + ' faltando') : ''));
+        }), '<p class="af-quando">Nenhuma turma ainda. <a href="#/turma/nova">Criar turma</a></p>'))
     };
   };
 

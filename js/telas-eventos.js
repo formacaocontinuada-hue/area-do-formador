@@ -43,9 +43,9 @@
         '<p class="af-quando">Quando as vagas acabam, as próximas inscrições vão para a lista de espera.</p>',
       presenca: () => '<p>' + v.presentes.length + ' presenças registradas. No dia, use o QR do crachá; o público de fora mostra o QR que recebeu no e-mail.</p>' +
         acoes(link('#/presenca/' + v.id, 'Abrir o registro de presença')),
-      conferir: () => '<p><b>' + v.presentes.length + '</b> presentes de <b>' + v.inscritos + '</b> inscritos.</p><p class="af-quando">Na versão de verdade aparece a lista para conferir nome por nome antes de gerar os certificados.</p>',
+      conferir: () => '<p><b>' + v.presentes.length + '</b> presentes de <b>' + v.inscritos + '</b> inscritos.</p><p class="af-quando">A conferência nome por nome é feita em <b>Gerar certificados</b>, antes de encaminhar à SEMEC.</p>',
       certificados: () => {
-        const r = D.regras.certificados.find((c) => c.nome.startsWith('Eventos'));
+        const r = D.regras.certificados.find((c) => c.nome.startsWith('Eventos')) || { soma: 'Presença no evento' };
         return '<p>Regra de ' + D.ano + ': <b>' + esc(r.soma) + '</b>, carga de ' + v.horas + ' horas.</p>' +
           '<p>Os certificados são gerados em <b>Gerar certificados</b>, num lugar próprio: lá você revisa as informações e a lista de pessoas e depois encaminha aos servidores.</p>' +
           acoes(link('#/gerar', 'Ir para Gerar certificados'));

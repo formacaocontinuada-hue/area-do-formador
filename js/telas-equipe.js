@@ -21,7 +21,11 @@
   }
   function lerForm(M) {
     const g = (id) => (document.getElementById(id) || {}).value;
-    if (g('mPara') != null) { const sel = g('mPara'); const o = opcoes().find((x) => x.v === sel); M.para = o ? o.t : ''; M.dataEvento = o ? o.data : ''; M.sel = sel; }
+    if (g('mPara') != null || g('mOutro') != null) {
+      const sel = g('mPara') || ''; const o = opcoes().find((x) => x.v === sel); const outro = (g('mOutro') || '').trim();
+      M.outro = outro; M.sel = sel;
+      if (o && !outro) { M.para = o.t; M.dataEvento = o.data; } else { M.para = outro; M.dataEvento = ''; }
+    }
     if (g('mPrecisa') != null) M.precisa = g('mPrecisa');
     if (g('mObs') != null) M.obs = g('mObs').trim();
     M.itens = M.itens.map((it, i) => ({ item: (g('mItem' + i) ?? it.item).trim(), qtd: (g('mQtd' + i) ?? it.qtd).trim() }));
@@ -68,8 +72,10 @@
       titulo: 'Pedir material', lugar: evId ? 'eventos' : 'material', caminho,
       html: guia('documentos', 'Me diga <b>o que precisa</b> e <b>até quando</b>. Eu escrevo o pedido formal para a logística, do jeito que o 1Doc pede.') +
         '<section class="panel af-form">' +
-        campo('É para quê?', '<select id="mPara"><option value="">Escolha o evento ou o encontro…</option>' +
-          ['Eventos', 'Encontros'].map((g) => '<optgroup label="' + g + '">' + ops.filter((o) => o.g === g).map((o) => '<option value="' + o.v + '"' + (o.v === selAtual ? ' selected' : '') + '>' + esc(o.t) + '</option>').join('') + '</optgroup>').join('') + '</select>') +
+        (ops.length ? campo('É para quê?', '<select id="mPara"><option value="">Escolha o evento ou o encontro…</option>' +
+          ['Eventos', 'Encontros'].filter((g) => ops.some((o) => o.g === g)).map((g) => '<optgroup label="' + g + '">' + ops.filter((o) => o.g === g).map((o) => '<option value="' + o.v + '"' + (o.v === selAtual ? ' selected' : '') + '>' + esc(o.t) + '</option>').join('') + '</optgroup>').join('') + '</select>') : '') +
+        campo(ops.length ? 'Não está na lista? Escreva para quê' : 'É para quê?', '<input type="text" id="mOutro" maxlength="120" value="' + esc(M.outro || '') + '" placeholder="Ex.: Encontro da turma do Berçário em 10/03">',
+          ops.length ? 'Se escrever aqui, vale o que você escreveu.' : 'Escreva o evento, o encontro ou a ação. Quando houver eventos e encontros marcados, eles aparecem numa lista.') +
         campo('Precisa receber até', '<input type="date" id="mPrecisa" min="' + AF.hoje() + '" value="' + esc(M.precisa) + '">') +
         '<p class="af-rotulo">Itens</p>' +
         M.itens.map((it, i) => '<div class="af-item">' + campo('Item ' + (i + 1), '<input type="text" id="mItem' + i + '" value="' + esc(it.item) + '" placeholder="Ex.: Papel A4">') +
@@ -84,7 +90,7 @@
   AF.ACOES.maisItem = () => { const M = AF.estado.material; lerForm(M); M.itens.push({ item: '', qtd: '' }); AF.desenhar(true); const n = document.getElementById('mItem' + (M.itens.length - 1)); if (n) n.focus(); };
   AF.ACOES.escreverPedido = () => {
     const M = AF.estado.material; lerForm(M);
-    if (!M.para) { AF.aviso('Escolha para qual evento ou encontro é o material.'); return; }
+    if (!M.para) { AF.aviso('Diga para qual evento, encontro ou ação é o material.'); return; }
     if (!M.precisa) { AF.aviso('Escolha até quando precisa receber.'); return; }
     if (!M.itens.some((i) => i.item)) { AF.aviso('Escreva pelo menos um item.'); return; }
     M.texto = textoFormal(M); window.scrollTo(0, 0); AF.desenhar(true);
