@@ -38,9 +38,9 @@
     const chip = (v, t) => '<button class="af-chip" type="button" data-acao="filtroCor" data-v="' + v + '" aria-pressed="' + (F === v) + '">' + t + ' (' + D.correcoes.filter(filtros[v]).length + ')</button>';
     return {
       titulo: 'Correções', lugar: 'correcoes', caminho: [['Correções']],
-      html: guia('comunicado', 'Aqui chegam os <b>pedidos das escolas</b> para as formações do seu grupo. Em <b>Palestras: ajudar</b> ficam os pedidos das palestras de todas as equipes, para quem puder ajudar. Abra o pedido, confira e decida: <b>corrigir</b> (o certificado sai de novo em até 5 minutos, com o verso certo), <b>não procede</b> ou <b>passar para o administrador</b>.') +
+      html: guia('comunicado', 'Aqui chegam os <b>pedidos das escolas</b> para as formações do seu grupo. Em <b>Outras equipes: ajudar</b> ficam os pedidos de todas as outras equipes, para quem puder ajudar. Abra o pedido, confira e decida: <b>corrigir</b> (o certificado sai de novo em até 5 minutos, com o verso certo), <b>não procede</b> ou <b>passar para o administrador</b>.') +
         (D._corCarregando ? guia('sincronizando', 'Buscando os pedidos…') : '') +
-        '<div class="af-chips">' + chip('aguardando', 'Aguardando') + chip('palestras', 'Palestras: ajudar') + chip('reemissao', 'Reemitindo') + chip('respondidos', 'Respondidos') + chip('todos', 'Todos') + '</div>' +
+        '<div class="af-chips">' + chip('aguardando', 'Aguardando') + chip('palestras', 'Outras equipes: ajudar') + chip('reemissao', 'Reemitindo') + chip('respondidos', 'Respondidos') + chip('todos', 'Todos') + '</div>' +
         painel('Pedidos', F === 'aguardando' ? 'Aguardando o seu grupo' : 'Pedidos do grupo',
           lista(mostra.map((x) => '<a class="af-linha" href="#/correcao/' + esc(x.id) + '"><span><span class="af-nome">' + esc(x.pessoa) + ' — ' + esc(x.tipoNome) + '</span>' +
             '<span class="af-sub">' + esc(x.formacao) + (x.evento ? ' · ' + esc(x.evento) : '') + '</span>' +
@@ -73,7 +73,7 @@
     return {
       titulo: 'Pedido ' + f.id, lugar: 'correcoes', caminho,
       html: guia(f.podeDecidir ? 'pensando' : 'informacao', f.podeDecidir ? 'Confira o pedido, o certificado de hoje e o verso. Depois decida lá embaixo.' : (f.aviso || 'Este pedido já foi decidido.')) +
-        (f.ajuda ? '<p class="af-quando"><b>Você está ajudando:</b> esta palestra é de <b>' + esc(f.responsavel) + '</b>. Todas as equipes podem resolver os pedidos das palestras; fica registrado quem decidiu.</p>' : '') +
+        (f.ajuda ? '<p class="af-quando"><b>Você está ajudando:</b> este pedido é de <b>' + esc(f.responsavel) + '</b>. Todas as equipes podem ajudar nas correções; fica registrado quem decidiu.</p>' : '') +
         (f.erro ? '<section class="af-aviso-vermelho"><p class="kicker">Não deu para aplicar</p><p>' + esc(f.erro) + '</p></section>' : '') +
         painel('O pedido', f.pessoa, pedido, f.situacaoNome) +
         painel('Hoje', 'Certificado de hoje', cert) +

@@ -101,15 +101,30 @@
         painel(D.ilha, 'Pessoas do grupo', lista(achadas.map((p) => linha('#/pessoa/' + p.id, iniciais(p.nome), p.nome, esc(p.cargo) + ' · ' + esc(p.escola),
           p.pedido ? pill('pill-waiting', 'Pedido de correção') : (!p.emFormacao ? pill('pill-muted', 'Sem formação este ano') : ''))),
           guia('sem-resultados', 'Não achei ninguém assim. Confira a escrita ou toque em <b>Todos</b>.')), achadas.length + ' de ' + D.pessoas.length) +
+        redeHtml(termo) +
         '<p class="af-quando">Para trocar alguém de turma, toque no nome. Para criar uma turma, vá em <a href="#/formacoes">Formações</a>.</p>'
     };
   };
+  /* Na rede toda: todas as equipes veem todos os certificados, para ajudar umas às outras nas correções */
+  function redeHtml(termo) {
+    if (!AF.buscarRede) return '';
+    const G = AF.estado.grupo;
+    if (termo.split(/\s+/).filter((w) => w.length >= 2).length < 2) {
+      return painel('Rede toda', 'Procurar na rede toda', '<p class="af-quando">Para ver os certificados de <b>qualquer servidor da rede</b> (de outra equipe também), digite <b>nome e sobrenome</b> na busca acima.</p>');
+    }
+    if (G.redeTermo !== termo) { AF.buscarRede(termo); return painel('Rede toda', 'Na rede toda', '<p class="af-quando">Procurando na rede toda…</p>'); }
+    const doGrupo = new Set(D.pessoas.map((p) => p.id));
+    const fora = (D.rede || []).filter((p) => !doGrupo.has(p.id));
+    return painel('Rede toda', 'Na rede toda', lista(fora.map((p) => linha('#/pessoa/' + p.id, iniciais(p.nome), p.nome, esc(p.cargo || '') + (p.escola ? ' · ' + esc(p.escola) : ''),
+      pill('pill-info', p.certificados.length + (p.certificados.length === 1 ? ' certificado' : ' certificados')))),
+      '<p class="af-quando">' + (G.redeErro ? esc(G.redeErro) : 'Ninguém mais com esse nome na rede.') + '</p>'), String(fora.length));
+  }
 
   AF.TELAS.pessoa = (partes) => {
     const p = AF.pessoa(partes[1]);
     if (!p) return { titulo: 'Pessoa', lugar: 'grupo', caminho: [['Meu grupo', '#/grupo'], ['Pessoa']], html: guia('404', 'Não encontrei essa pessoa. Volte para <a href="#/grupo">Meu grupo</a>.') };
     const certs = p.certificados.length ? p.certificados.map((c) =>
-      AF.certLinha({ titulo: c.evento, meta: c.data + ' · ' + c.horas,
+      AF.certLinha({ titulo: c.evento, meta: c.data + ' · ' + c.horas + (p.rede && c.responsavel ? ' · ' + c.responsavel : ''),
         botoes: [{ acao: 'teste', txt: 'Ver', extra: ' data-t="abrir" data-id="' + esc(c.id || '') + '"' }, { acao: 'teste', txt: 'Baixar', extra: ' data-t="baixar" data-id="' + esc(c.id || '') + '"' }, { acao: 'teste', txt: 'Corrigir', extra: ' data-t="corrigir"' }] })).join('')
       : guia('certificados-emitido', esc(p.nome.split(' ')[0]) + ' ainda não tem certificado em ' + D.ano + '.');
     return {

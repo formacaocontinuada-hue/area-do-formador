@@ -196,6 +196,23 @@
       return doc.save();
     }).catch(() => bytes);
   };
+  /* Meu grupo → "Na rede toda": procura qualquer servidor da rede (todas as equipes ajudam nas correções) */
+  let redeT = null;
+  AF.buscarRede = (termo) => {
+    clearTimeout(redeT);
+    redeT = setTimeout(() => {
+      AF.api('formador.buscar', { termo }).then((r) => { D.rede = r.rede || []; AF.estado.grupo.redeErro = ''; })
+        .catch((e) => { D.rede = []; AF.estado.grupo.redeErro = e.message; })
+        .then(() => {
+          AF.estado.grupo.redeTermo = termo;
+          if (!/^#\/grupo/.test(location.hash) || (AF.estado.grupo.termo || '').trim().toLowerCase() !== termo) return;
+          const b = document.getElementById('busca'); const foco = b && document.activeElement === b; const pos = b ? b.selectionStart : 0;
+          AF.desenhar(true);
+          const b2 = document.getElementById('busca'); if (foco && b2) { b2.focus(); try { b2.setSelectionRange(pos, pos); } catch (e) { /* nada */ } }
+        });
+    }, 700);
+  };
+
   const testeOriginal = AF.ACOES.teste;
   AF.ACOES.teste = (el, ev) => {
     const t = el.dataset.t;
