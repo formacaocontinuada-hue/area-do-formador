@@ -100,7 +100,7 @@
     const N = AF.estado.novaTurma; const caixas = document.querySelectorAll('#listaTurma [data-pessoa]');
     if (caixas.length) N.pessoas = Array.from(caixas).filter((c) => c.checked).map((c) => c.dataset.pessoa);
   }
-  AF.ACOES.turmaParaEncontro = () => { AF.estado.novaTurma = null; AF.estado.turmaParaEncontro = true; location.hash = '#/turma/nova'; };
+  AF.ACOES.turmaParaEncontro = (el) => { AF.estado.novaTurma = null; AF.estado.turmaParaEncontro = (el && el.dataset.id) || 'encontro'; location.hash = '#/turma/nova'; };
   AF.ACOES.turmaProgOutro = () => {
     const v = ((document.getElementById('tProg') || {}).value || '').trim();
     if (!v) { AF.aviso('Escreva o nome da formação ou do programa.'); return; }
@@ -130,7 +130,8 @@
     AF.registrar((N.chave === 'nova' ? 'criou a turma ' : 'mudou as pessoas da turma ') + t.nome + ' (' + N.pessoas.length + ' pessoas)');
     AF.estado.novaTurma = null;
     if (N.chave === 'nova' && AF.estado.turmaParaEncontro) {
-      AF.estado.turmaParaEncontro = false; AF.estado.novo = null;
+      const volta = AF.estado.turmaParaEncontro; AF.estado.turmaParaEncontro = false; AF.estado.novo = null;
+      if (volta === 'atividade') { AF.aviso('Turma criada! Agora vamos criar a atividade.'); location.hash = '#/atividades/nova/' + t.id; return; }
       AF.aviso('Turma criada! Agora vamos marcar o encontro.'); location.hash = '#/encontro/novo/' + t.id; return;
     }
     AF.aviso(N.chave === 'nova' ? 'Turma criada!' : 'Mudanças guardadas.');
@@ -302,6 +303,11 @@
     };
   };
   function novaAtividade(tid) {
+    if (!D.turmas.length) return {
+      titulo: 'Nova atividade', lugar: 'formacoes', caminho: [['Formações', '#/formacoes'], ['Atividades a distância', '#/atividades'], ['Nova']],
+      html: guia('area-formador-05', 'A atividade é sempre de uma <b>turma</b>, e o seu grupo ainda não tem nenhuma.<br><small>Crie a turma primeiro (leva um minuto). Depois eu volto aqui com ela já escolhida.</small>') +
+        acoes(botao('turmaParaEncontro', 'Criar a turma agora', '', ' data-id="atividade"'), link('#/atividades', 'Agora não', 'button-ghost'))
+    };
     return {
       titulo: 'Nova atividade', lugar: 'formacoes', caminho: [['Formações', '#/formacoes'], ['Atividades a distância', '#/atividades'], ['Nova']],
       html: guia('comunicado', 'Preencha e toque em <b>Criar</b>. As pessoas da turma recebem o aviso no e-mail.') +
