@@ -12,7 +12,7 @@
   AF.estado.cor = null; // { id, decisao, ref, achados }
 
   const corSit = { ABERTO: 'pill-waiting', EM_REEMISSAO: 'pill-info', RESOLVIDO: 'pill-ok', NAO_PROCEDE: 'pill-muted' };
-  const aguardando = (x) => x.situacao === 'ABERTO' && !x.encaminhado && !x.soAdmin;
+  const aguardando = (x) => x.situacao === 'ABERTO' && !x.encaminhado && !x.soAdmin && !x.ajuda;
   AF.correcoesAbertas = () => (D.correcoesAbertas !== undefined && !D._corCarregadas ? D.correcoesAbertas : D.correcoes.filter(aguardando).length);
 
   // Modo teste: responde na hora com os dados de exemplo. Com o Apps Script, o api.js troca por chamadas de verdade.
@@ -33,19 +33,20 @@
   /* ===== Lista ===== */
   AF.TELAS.correcoes = () => {
     const F = AF.estado.corFiltro;
-    const filtros = { aguardando, reemissao: (x) => x.situacao === 'EM_REEMISSAO', respondidos: (x) => ['RESOLVIDO', 'NAO_PROCEDE'].includes(x.situacao) || x.encaminhado || x.soAdmin, todos: () => true };
+    const filtros = { aguardando, palestras: (x) => x.ajuda && x.situacao === 'ABERTO', reemissao: (x) => x.situacao === 'EM_REEMISSAO', respondidos: (x) => ['RESOLVIDO', 'NAO_PROCEDE'].includes(x.situacao) || x.encaminhado || x.soAdmin, todos: () => true };
     const mostra = D.correcoes.filter(filtros[F]);
     const chip = (v, t) => '<button class="af-chip" type="button" data-acao="filtroCor" data-v="' + v + '" aria-pressed="' + (F === v) + '">' + t + ' (' + D.correcoes.filter(filtros[v]).length + ')</button>';
     return {
       titulo: 'Correções', lugar: 'correcoes', caminho: [['Correções']],
-      html: guia('comunicado', 'Aqui chegam os <b>pedidos das escolas</b> para as formações do seu grupo. Abra o pedido, confira e decida: <b>corrigir</b> (o certificado sai de novo em até 5 minutos, com o verso certo), <b>não procede</b> ou <b>passar para o administrador</b>.') +
+      html: guia('comunicado', 'Aqui chegam os <b>pedidos das escolas</b> para as formações do seu grupo. Em <b>Palestras: ajudar</b> ficam os pedidos das palestras de todas as equipes, para quem puder ajudar. Abra o pedido, confira e decida: <b>corrigir</b> (o certificado sai de novo em até 5 minutos, com o verso certo), <b>não procede</b> ou <b>passar para o administrador</b>.') +
         (D._corCarregando ? guia('sincronizando', 'Buscando os pedidos…') : '') +
-        '<div class="af-chips">' + chip('aguardando', 'Aguardando') + chip('reemissao', 'Reemitindo') + chip('respondidos', 'Respondidos') + chip('todos', 'Todos') + '</div>' +
+        '<div class="af-chips">' + chip('aguardando', 'Aguardando') + chip('palestras', 'Palestras: ajudar') + chip('reemissao', 'Reemitindo') + chip('respondidos', 'Respondidos') + chip('todos', 'Todos') + '</div>' +
         painel('Pedidos', F === 'aguardando' ? 'Aguardando o seu grupo' : 'Pedidos do grupo',
           lista(mostra.map((x) => '<a class="af-linha" href="#/correcao/' + esc(x.id) + '"><span><span class="af-nome">' + esc(x.pessoa) + ' — ' + esc(x.tipoNome) + '</span>' +
             '<span class="af-sub">' + esc(x.formacao) + (x.evento ? ' · ' + esc(x.evento) : '') + '</span>' +
             '<span class="af-sub">' + esc(x.quemPediu) + ' · ' + esc(x.data) + (x.lote ? ' · ' + esc(x.lote) : '') + (x.temAnexo ? ' · 📎 lista anexada' : '') + '</span>' +
             (x.erro ? '<span class="af-sub af-erro-txt">' + esc(x.erro) + '</span>' : '') +
+            (x.ajuda ? pill('pill-info', 'Ajuda · de ' + x.responsavel) : '') +
             pill(corSit[x.situacao] || 'pill-muted', x.encaminhado ? 'Com o administrador' : x.situacaoNome) + '</span><span aria-hidden="true">›</span></a>'),
             '<p class="af-quando">Nenhum pedido aqui.</p>'), String(mostra.length)) +
         '<p class="af-quando">Por proteção de dados, o CPF não aparece. Quando a escola informa o CPF, o Portal só diz qual pessoa do cadastro confere.</p>'
@@ -72,6 +73,7 @@
     return {
       titulo: 'Pedido ' + f.id, lugar: 'correcoes', caminho,
       html: guia(f.podeDecidir ? 'pensando' : 'informacao', f.podeDecidir ? 'Confira o pedido, o certificado de hoje e o verso. Depois decida lá embaixo.' : (f.aviso || 'Este pedido já foi decidido.')) +
+        (f.ajuda ? '<p class="af-quando"><b>Você está ajudando:</b> esta palestra é de <b>' + esc(f.responsavel) + '</b>. Todas as equipes podem resolver os pedidos das palestras; fica registrado quem decidiu.</p>' : '') +
         (f.erro ? '<section class="af-aviso-vermelho"><p class="kicker">Não deu para aplicar</p><p>' + esc(f.erro) + '</p></section>' : '') +
         painel('O pedido', f.pessoa, pedido, f.situacaoNome) +
         painel('Hoje', 'Certificado de hoje', cert) +

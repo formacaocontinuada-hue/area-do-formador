@@ -101,7 +101,9 @@ window.EXEMPLO = {
     { id: 'PED-000102', lote: 'CONF-20261202', data: '02/12/2026 10:40', quemPediu: 'Escola: CME Primavera · Sílvia Ramos', formacao: 'Etapa III — VIII Seminário de Educação Infantil', evento: '',
       pessoa: 'Joana Lima', tipo: 'FALTA', tipoNome: 'Participou e não recebeu (pendente)', valor: 'Joana Lima', descricao: 'Conferência de presença (lista anexada).', situacao: 'ABERTO', situacaoNome: 'Aguardando avaliação', temAnexo: true },
     { id: 'PED-000090', data: '25/11/2026 14:02', quemPediu: 'Escola: CME Sol Nascente · Marcos Teixeira', formacao: 'ProLEEI', evento: '', pessoa: 'Rosa Silva', tipo: 'NOME', tipoNome: 'Nome errado no certificado',
-      valor: 'Rosa Maria Silva', descricao: 'Nome certo: Rosa Maria Silva.', situacao: 'RESOLVIDO', situacaoNome: 'Resolvido', resposta: 'Nome corrigido.', temAnexo: false }
+      valor: 'Rosa Maria Silva', descricao: 'Nome certo: Rosa Maria Silva.', situacao: 'RESOLVIDO', situacaoNome: 'Resolvido', resposta: 'Nome corrigido.', temAnexo: false },
+    { id: 'PED-000095', data: '01/12/2026 16:20', quemPediu: 'Escola: EM Vale Verde · Diretora', formacao: 'Etapa III — Palestra Setembro Amarelo', evento: '', pessoa: 'Carlos Henrique Dias', tipo: 'HORAS', tipoNome: 'Carga horária errada',
+      valor: '3 h', descricao: 'Carga horária certa: 3 h.', situacao: 'ABERTO', situacaoNome: 'Aguardando avaliação', temAnexo: false, ajuda: true, responsavel: 'Administrador do Portal' }
   ],
   fichas: {},
 
