@@ -39,9 +39,11 @@
         situacaoInternet() +
         painel('Encontros', 'Encontros das turmas', lista(futuros.map((e) => linha('#/presenca/' + e.id, '', e.titulo,
           esc(AF.dataBR(e.data, true)) + ' · ' + esc(AF.turma(e.turma).nome),
-          e.presentes.length ? pill('pill-ok', e.presentes.length + ' presentes') : '')))) +
+          e.presentes.length ? pill('pill-ok', e.presentes.length + ' presentes') : '')),
+          '<p class="af-quando">Nenhum encontro marcado.</p>' + acoes(link('#/encontro/novo', 'Marcar um encontro')))) +
         painel('Eventos', 'Eventos', lista(D.eventos.map((v) => linha('#/presenca/' + v.id, '', v.nome, esc(AF.dataBR(v.data, true)) + ' · ' + esc(v.local),
-          v.presentes.length ? pill('pill-ok', v.presentes.length + ' presentes') : ''))))
+          v.presentes.length ? pill('pill-ok', v.presentes.length + ' presentes') : '')),
+          '<p class="af-quando">Nenhum evento criado.</p>' + acoes(link('#/evento/novo', 'Criar um evento', 'button-ghost'))))
     };
   };
 

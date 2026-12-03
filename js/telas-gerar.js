@@ -34,6 +34,9 @@
         (grupo('pendente').length ? painel('Falta pouco', 'Com pendência', '<p class="af-quando">Resolva a pendência e o certificado fica pronto para revisar.</p>' + grupo('pendente').map(cartaoItem).join('')) : '') +
         (grupo('aguardando').length ? painel('Em andamento', 'Ainda não terminaram', grupo('aguardando').map(cartaoItem).join('')) : '') +
         (grupo('enviado').length ? painel('Feitos', 'Já gerados', grupo('enviado').map(cartaoItem).join('')) : '') +
+        (D.paraGerar.length ? '' : painel('Ainda nada', 'Nada para gerar ainda',
+          '<p>A lista para gerar certificados aparece aqui sozinha, a partir das <b>turmas com encontros</b> e dos <b>eventos</b> do grupo. Comece por eles:</p>' +
+          acoes(link('#/encontro/novo', 'Marcar um encontro'), link('#/evento/novo', 'Criar um evento', 'button-ghost')))) +
         '<p class="af-quando">As regras de cada certificado (o que soma, a carga, quem gera) vêm das regras do ano, na Área do Administrador.</p>'
     };
   };

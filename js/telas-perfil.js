@@ -94,7 +94,8 @@
       D.historico.map((h) => {
         const tot = h.itens.reduce((s, i) => s + i.horas, 0);
         return painel(String(h.ano), 'Ano de ' + h.ano, lista(h.itens.map((i) => '<div class="af-linha"><span><span class="af-nome">' + esc(i.evento) + '</span></span><span class="af-horas">' + i.horas + ' h</span></div>')), tot + ' horas');
-      }).join('')
+      }).join('') +
+      (D.historico.length ? '' : '<section class="panel"><p>Para ver o seu histórico, confirme os seus dados em <b>Meus certificados</b>. Depois ele aparece aqui, ano por ano.</p>' + acoes(link('#/meus-certificados', 'Ir para Meus certificados')) + '</section>')
   });
 
   /* ações */
