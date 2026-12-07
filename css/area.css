@@ -360,3 +360,63 @@ button.tool-card { font: inherit; text-align: inherit; cursor: pointer; width: 1
 .af-conf-lista { display: grid; gap: 6px; max-height: 360px; overflow: auto; padding: 4px 2px; margin: 8px 0; }
 .af-conf-lista .check { padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface, #fff); }
 .af-erro-txt { color: #b71c1c !important; font-weight: 700; }
+
+/* Modelos de certificado (07/12/2026) ----------------------------------- */
+.md-novo { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.md-opcao { display: grid; gap: 4px; text-align: left; padding: 14px 16px; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--surface); color: var(--text-body); font: 0.92rem/1.45 var(--font); cursor: pointer; }
+.md-opcao strong { color: var(--navy); font-size: 1.02rem; }
+.md-opcao:hover, .md-opcao:focus-visible { border-color: var(--blue); background: var(--blue-soft); outline: none; }
+.md-cartoes { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.md-cartao { display: grid; gap: 10px; padding: 12px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface-soft); }
+.md-cartao-txt { display: grid; gap: 6px; }
+.md-cartao-txt p { margin: 0; }
+
+.md-pagina { position: relative; width: 100%; aspect-ratio: 297 / 210; --k: 1; overflow: hidden; background-size: 100% 100%; background-position: center; border: 1px solid var(--line-strong); box-shadow: var(--shadow-md); user-select: none; -webkit-user-select: none; }
+.md-mini { box-shadow: none; pointer-events: none; }
+.md-el { position: absolute; box-sizing: border-box; touch-action: none; cursor: move; outline: 1px dashed rgba(23, 103, 173, 0.35); outline-offset: -1px; }
+.md-mini .md-el, .md-previa .md-el { outline: 0; }
+.md-el:focus-visible { outline: 2px solid var(--gold); }
+.md-sel { outline: 2px solid var(--blue); z-index: 2; }
+.md-alca { position: absolute; right: -6px; bottom: -6px; width: 14px; height: 14px; border-radius: 3px; background: var(--blue); border: 2px solid #fff; cursor: nwse-resize; display: none; }
+.md-sel .md-alca { display: block; }
+.md-txt { width: 100%; height: 100%; overflow: hidden; line-height: 1.25; overflow-wrap: anywhere; }
+.md-txt mark { background: #fff3c4; color: inherit; border-radius: 3px; padding: 0 2px; }
+.md-vazio { color: #8aa0b8; font: italic 0.8rem var(--font); }
+.md-caixa { display: grid; place-items: center; height: 100%; text-align: center; border: 1px dashed #8aa0b8; }
+.md-qr { display: grid; justify-items: center; align-content: center; gap: 2%; width: 100%; height: 100%; padding: 4%; box-sizing: border-box; background: #fff; border: 1px solid #d4dde8; border-radius: 4px; color: #062a5a; font-family: Montserrat, Arial, sans-serif; text-align: center; line-height: 1.2; }
+.md-qr-img { width: 72%; aspect-ratio: 1; }
+.md-qr-img svg { width: 100%; height: 100%; fill: #062a5a; }
+.md-ass { display: grid; justify-items: center; align-content: end; height: 100%; line-height: 1.25; }
+.md-ass-img { display: grid; place-items: center; min-height: 40%; color: #8aa0b8; font: italic 0.75rem var(--font); }
+.md-ass-linha { width: 90%; height: 0; border-top: 1px solid currentColor; margin-bottom: 2%; }
+.md-ass span:last-child { font-size: 0.85em; }
+.md-img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+.md-quadro { width: 100%; border-collapse: collapse; background: rgba(255, 255, 255, 0.88); }
+.md-quadro th, .md-quadro td { border: 1px solid #b9c7d8; padding: 0.35em 0.5em; text-align: left; }
+.md-quadro th { background: #062a5a; color: #fff; font-weight: 700; }
+
+.md-topo { display: grid; gap: 12px; }
+.md-nome { max-width: 420px; }
+.md-abas, .md-incluir, .md-estilo, .md-campos { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.md-incluir .af-rotulo { margin: 0; }
+.md-add { min-height: 38px; padding: 0 12px; font-size: 0.88rem; }
+.md-corpo { display: grid; gap: 16px; }
+@media (min-width: 1100px) { .md-corpo { grid-template-columns: minmax(0, 1fr) 340px; align-items: start; } .md-painel { position: sticky; top: 12px; } }
+.md-palco-area { display: grid; gap: 8px; min-width: 0; }
+.md-dica { margin: 0; }
+.md-painel { display: grid; gap: 12px; }
+.md-ajustes { display: grid; gap: 12px; }
+.md-ajustes .af-rotulo { margin: 4px 0 0; }
+.md-campo { min-height: 34px; font-size: 0.82rem; padding: 0 12px; }
+.md-cores { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.md-cor { width: 30px; height: 30px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px var(--line-strong); cursor: pointer; }
+.md-cor-sel { box-shadow: 0 0 0 3px var(--blue); }
+.md-cor-livre { display: inline-flex; align-items: center; gap: 6px; font-size: 0.85rem; color: var(--muted); cursor: pointer; }
+.md-cor-livre input { width: 34px; height: 30px; padding: 0; border: 1px solid var(--line-strong); border-radius: 6px; background: none; }
+.md-pos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.md-arquivo { position: relative; overflow: hidden; justify-self: start; }
+.md-arquivo input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.md-conf { padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.md-conf ul { margin: 6px 0 0; padding: 0; list-style: none; display: grid; gap: 4px; font-size: 0.9rem; }
+.md-conf .ok { color: var(--success); }
+.md-conf .falta { color: var(--warning); font-weight: 700; }

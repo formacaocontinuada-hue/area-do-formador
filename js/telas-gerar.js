@@ -58,6 +58,9 @@
           '<div class="af-dois">' + campo('Carga horária total (horas)', '<input type="number" id="gCarga" min="1" value="' + esc(G.carga) + '">', 'Cada pessoa recebe as horas que fez, até este total.') +
             campo('Período', '<input type="text" id="gPeriodo" value="' + esc(G.periodo) + '">') + '</div>' +
           campo('Verso: o que a pessoa fez (uma linha para cada parte)', '<textarea id="gVerso" rows="4">' + esc(G.verso) + '</textarea>', 'Aparece no verso do certificado, para a descrição das participações fazer sentido.') +
+          campo('Modelo do certificado', '<select id="gModelo"><option value="">Modelo padrão da SEMEC</option>' +
+            (AF.modelosDaIlha ? AF.modelosDaIlha() : []).map((m) => '<option value="' + esc(m.id) + '"' + (G.modelo === m.id ? ' selected' : '') + '>' + esc(m.nome) + '</option>').join('') + '</select>',
+            'Os modelos da ilha ficam em <a href="#/modelos">Modelos de certificado</a>. Só aparecem aqui os que estão completos.') +
           '<p class="af-quando">Regra do ano: <b>' + esc(g.regra) + '</b>.</p>' +
           acoes(botao('gerarPasso', 'Está certo, próximo passo', 'button-primary', ' data-ir="1"'), link('#/gerar', 'Deixar para depois', 'button-ghost')) + '</section>';
     } else if (G.passo === 1) {
@@ -75,7 +78,7 @@
       const n = g.pessoas.length - G.fora.length;
       corpo = guia('gerador-certificados-04', '<b>Passo 3.</b> Tudo revisado. Agora é só gerar e encaminhar aos servidores.') +
         '<section class="panel"><dl class="data-list">' +
-          [['Certificado', G.nome], ['Carga horária', G.carga + ' horas'], ['Período', G.periodo], ['Pessoas', n + ' vão receber']].map((r) => '<div><dt>' + r[0] + '</dt><dd>' + esc(r[1]) + '</dd></div>').join('') + '</dl>' +
+          [['Certificado', G.nome], ['Modelo', G.modelo ? ((AF.modelosDaIlha() || []).find((m) => m.id === G.modelo) || { nome: 'Modelo da ilha' }).nome : 'Modelo padrão da SEMEC'], ['Carga horária', G.carga + ' horas'], ['Período', G.periodo], ['Pessoas', n + ' vão receber']].map((r) => '<div><dt>' + r[0] + '</dt><dd>' + esc(r[1]) + '</dd></div>').join('') + '</dl>' +
           '<p class="af-rotulo">Como vai chegar aos servidores</p><ul class="af-construcao">' +
             '<li>Cada servidor recebe o certificado no <b>e-mail institucional</b>.</li>' +
             '<li>A escola de cada um vê o certificado em <b>Consultar certificados</b>, na Área da Escola.</li>' +
@@ -91,7 +94,7 @@
     if (G.passo === 0 && ir === 1) {
       const v = (id) => document.getElementById(id).value.trim();
       if (!v('gNome') || !Number(v('gCarga')) || !v('gPeriodo')) { AF.aviso('Preencha o nome, a carga e o período.'); return; }
-      G.nome = v('gNome'); G.carga = Number(v('gCarga')); G.periodo = v('gPeriodo'); G.verso = v('gVerso');
+      G.nome = v('gNome'); G.carga = Number(v('gCarga')); G.periodo = v('gPeriodo'); G.verso = v('gVerso'); G.modelo = v('gModelo');
     }
     G.passo = ir; AF.desenhar();
   };
