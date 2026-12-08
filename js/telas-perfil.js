@@ -2,6 +2,9 @@
 (function (AF) {
   'use strict';
   const { D, esc, iniciais, guia, cartao, painel, linha, lista, pill, botao, link, acoes, campo } = AF;
+  // Título de exibição do seminário emitido com a antiga etiqueta da aba.
+  const tituloCertificado = (nome) => /^cert[ _]+semalfa[ _]+2026$/i.test(String(nome || '').trim())
+    ? 'Seminário AlfabetizaMT' : nome;
   const CAPAS = { azul: 'Azul', dourado: 'Dourado', verde: 'Verde', vinho: 'Vinho' };
   AF.estado.certLiberado = false; // só na memória: some ao fechar a página
 
@@ -82,7 +85,7 @@
       titulo: 'Meus certificados', lugar: 'perfil', caminho,
       html: guia('certificados-emitido', 'Aqui estão os seus certificados. Toque para abrir ou baixar.') +
         painel('Certificados', 'Seus certificados', D.meusCertificados.map((c) =>
-          AF.certLinha({ titulo: c.evento, meta: c.papel + ' · ' + c.data + ' · ' + c.horas,
+          AF.certLinha({ titulo: tituloCertificado(c.evento), meta: c.papel + ' · ' + c.data + ' · ' + c.horas,
             botoes: [{ acao: 'teste', txt: 'Ver', extra: ' data-t="abrir" data-id="' + esc(c.id || '') + '"' }, { acao: 'teste', txt: 'Baixar', extra: ' data-t="baixar" data-id="' + esc(c.id || '') + '"' }] })).join('')) +
         acoes(botao('sairCert', 'Sair dos meus certificados', 'button-ghost'))
     };
@@ -93,7 +96,7 @@
     html: guia('historico', 'A sua trajetória de formação, ano por ano.') +
       D.historico.map((h) => {
         const tot = h.itens.reduce((s, i) => s + i.horas, 0);
-        return painel(String(h.ano), 'Ano de ' + h.ano, lista(h.itens.map((i) => '<div class="af-linha"><span><span class="af-nome">' + esc(i.evento) + '</span></span><span class="af-horas">' + i.horas + ' h</span></div>')), tot + ' horas');
+        return painel(String(h.ano), 'Ano de ' + h.ano, lista(h.itens.map((i) => '<div class="af-linha"><span><span class="af-nome">' + esc(tituloCertificado(i.evento)) + '</span></span><span class="af-horas">' + i.horas + ' h</span></div>')), tot + ' horas');
       }).join('') +
       (D.historico.length ? '' : '<section class="panel"><p>Para ver o seu histórico, confirme os seus dados em <b>Meus certificados</b>. Depois ele aparece aqui, ano por ano.</p>' + acoes(link('#/meus-certificados', 'Ir para Meus certificados')) + '</section>')
   });
